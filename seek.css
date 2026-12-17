@@ -1,0 +1,13 @@
+.video-buffer { position:relative; background:#101110; }
+.video-buffer video { aspect-ratio:16/9; }
+.video-buffer span {
+  position:absolute;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  background:rgb(0 0 0 / 80%);
+  color:white;
+  padding:.55rem 1rem;
+  border-radius:.5rem;
+  font:14px/1.5 system-ui,sans-serif;
+  white-space:nowrap;
+}

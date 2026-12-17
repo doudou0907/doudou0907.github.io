@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="影目科技 INMO 独立商业合作案例，展示 ARPop 空间消除玩法与长征五号 AR 发射演示。">
+  <title>影目科技 INMO · 独立商业合作</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inmo.css">
+<link rel="stylesheet" href="seek.css">
+<script defer src="seek.js"></script>
+</head>
+<body class="inmo-page">
+<a class="skip" href="#main">跳到内容</a>
+<header><div class="wrap bar"><a class="brand" href="index.html#freelance">返回作品集</a><nav aria-label="案例导航"><a href="#arpop">ARPop</a><a href="#long-march">长征五号</a></nav></div></header>
+<main id="main" class="wrap">
+  <section class="inmo-hero" aria-labelledby="inmo-title">
+    <div class="inmo-hero-copy">
+      <p class="inmo-kicker">独立商业项目合作 · 2026.09–2026.10</p>
+      <h1 id="inmo-title">影目科技 <span>INMO</span></h1>
+      <p>面向 AR 眼镜的空间游戏与实时三维演示。</p>
+    </div>
+    <nav class="inmo-project-links" aria-label="选择案例">
+      <a class="inmo-project arpop-project" href="#arpop">
+        <img src="media/inmo-arpop-public-1.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <div><span>6DoF 空间交互</span><strong>ARPop · AR 消消乐</strong></div>
+      </a>
+      <a class="inmo-project rocket-project" href="#long-march">
+        <img src="media/inmo-yf77-model.webp" alt="" width="400" height="450">
+        <div><span>YF-77 建模与实时演出</span><strong>长征五号 · AR 发射演示</strong></div>
+      </a>
+    </nav>
+  </section>
+
+  <article class="inmo-case" id="arpop" aria-labelledby="arpop-title">
+    <div class="inmo-case-heading">
+      <h2 id="arpop-title">ARPop · AR 消消乐</h2>
+      <p>Unity / C# · A311 · 6DoF</p>
+    </div>
+    <div class="inmo-lead arpop-lead">
+      <figure class="inmo-film">
+        <video controls playsinline preload="none" poster="media/inmo-arpop.webp" src="media/inmo-arpop.mp4?v=voice16" aria-label="ARPop 实机演示"><track kind="captions" src="media/inmo-arpop.vtt" srclang="zh-CN" label="简体中文" default></video>
+        <figcaption>五关实机演示 · 中文解说 · 03:38</figcaption>
+      </figure>
+      <div class="inmo-brief">
+        <h3>我的贡献</h3>
+        <p>我负责 6DoF 空间锚定、戒指射线交互和五关玩法开发。玩家可以走位观察球阵，用戒指瞄准和发射。</p>
+        <dl class="inmo-results">
+          <div><dt>5 关</dt><dd>两关教学、两关进阶与一关 Boss</dd></div>
+          <div><dt>62 项</dt><dd>通过的自动化测试</dd></div>
+          <div><dt>Android APK</dt><dd>A311 眼镜端交付</dd></div>
+        </dl>
+      </div>
+    </div>
+    <section class="inmo-section" aria-labelledby="arpop-technical-title">
+      <div class="inmo-section-heading"><h3 id="arpop-technical-title">技术实现</h3></div>
+      <div class="inmo-details arpop-tech">
+        <section>
+          <img src="media/inmo-arpop-public-2.webp" alt="从不同视角观察锚定在实景中的浮空球阵" width="1600" height="900" loading="lazy">
+          <div><h4>空间锚定与校准</h4><p>接入设备 SDK，把球阵和 HUD 固定在空间中，并提供重校准流程。</p></div>
+        </section>
+        <section>
+          <img src="media/inmo-aim.webp" alt="ARPop 的瞄准辅助线和球阵" width="840" height="476" loading="lazy">
+          <div><h4>瞄准、碰撞与消除</h4><p>戒指射线预览反弹路径。命中后按六边形邻位判断同色消除，断连的球在重力下掉落。</p></div>
+        </section>
+        <section>
+          <img src="media/inmo-arpop-level.webp" alt="ARPop 火山关卡内的球阵、分数和关卡 HUD" width="960" height="544" loading="lazy">
+          <div><h4>关卡机制与 HUD</h4><p>从瞄准与反弹教学，推进到移动球阵和多段 Boss 护甲。界面按关卡显示计时、球数或步数。</p></div>
+        </section>
+      </div>
+    </section>
+    <section id="arpop-public" class="inmo-section arpop-public" aria-labelledby="arpop-public-title">
+      <div class="arpop-public-heading">
+        <div>
+          <h3 id="arpop-public-title">INMO 官方预热实录</h3>
+          <p>2026.10.29 · ARPop 实景录屏</p>
+        </div>
+        <div class="arpop-public-links">
+          <a class="arpop-source-link" href="https://res.vrtuoluo.cn/production/admin/uploads/20261101/179354748679910%E6%9C%8829%E6%97%A5+(1).mp4">看预热原片</a>
+          <a class="arpop-source-link" href="https://www.tuoluo.cn/article/detail-10131830.html">读 VR 陀螺报道</a>
+        </div>
+      </div>
+      <div class="inmo-stills arpop-public-stills">
+        <figure><img src="media/inmo-arpop-public-1.webp" alt="完整的彩色球阵悬浮在客厅里，前方是发射器" width="1600" height="900" loading="lazy"><figcaption>00:01 · 完整球阵</figcaption></figure>
+        <figure><img src="media/inmo-arpop-public-2.webp" alt="视角转动时，彩球与发射器仍叠加在真实房间中" width="1600" height="900" loading="lazy"><figcaption>00:09 · 球阵转动</figcaption></figure>
+        <figure><img src="media/inmo-arpop-public-3.webp" alt="从另一个站位观察发射器和空中的彩球轨迹" width="1600" height="900" loading="lazy"><figcaption>01:25 · 发射轨迹</figcaption></figure>
+      </div>
+      <figure class="arpop-press">
+        <figcaption><strong>VR 陀螺报道节选</strong><span>报道提到，玩家走动或转动视角时，悬浮球阵仍固定在真实空间中。</span></figcaption>
+        <a href="media/inmo-arpop-press.webp" aria-label="打开 VR 陀螺报道截图原图">
+          <img src="media/inmo-arpop-press.webp" alt="VR 陀螺关于 6DoF AR 消消乐的报道标题、署名及玩法描述节选" width="1260" height="254" loading="lazy">
+        </a>
+      </figure>
+    </section>
+  </article>
+
+  <article class="inmo-case inmo-rocket" id="long-march" aria-labelledby="rocket-title">
+    <div class="inmo-case-heading">
+      <h2 id="rocket-title">长征五号 · AR 火箭演示</h2>
+      <p>Unity 2022.3 · AR 眼镜端 · 实时动画</p>
+      <a class="rocket-video-link" href="#rocket-video">看完整演示视频</a>
+    </div>
+    <section class="engine-study" aria-labelledby="engine-title">
+      <figure class="engine-model">
+        <a href="media/inmo-yf77-model.webp" aria-label="打开 YF-77 模型原图">
+          <img src="media/inmo-yf77-model.webp" alt="演示中的 YF-77 模型，特写可见金属喷管、管路和顶部组件" width="400" height="450" loading="lazy">
+        </a>
+        <figcaption>YF-77 模型 · 点击查看原图</figcaption>
+      </figure>
+      <div class="engine-copy">
+        <h3 id="engine-title">YF-77 发动机</h3>
+        <p>我跑通了从 AI 参考图、Blender 三维建模到 Unity AR 演示的流程。</p>
+        <ol class="engine-process">
+          <li><strong>Tripo</strong><span>生成建模参考图，确定发动机外形和细节方向。</span></li>
+          <li><strong>Claude / Opus + Blender MCP</strong><span>通过 Blender MCP 调用 Blender，搭建并迭代喷管、管路和组件细节。</span></li>
+          <li><strong>Unity</strong><span>将模型用于结构拆解、流体高亮和部件标注演示。</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="inmo-section" aria-labelledby="rocket-demo-title">
+      <div class="inmo-section-heading"><h3 id="rocket-demo-title">完整演示视频</h3><p>整箭展开、发动机拆解、发射</p></div>
+      <div class="inmo-lead">
+      <figure class="inmo-film" id="rocket-video">
+        <video controls playsinline preload="none" poster="media/inmo-long-march-5.webp" src="media/inmo-long-march-5.mp4?v=voice16" aria-label="长征五号 AR 火箭演示录屏"><track kind="captions" src="media/inmo-long-march-5.vtt" srclang="zh-CN" label="简体中文" default></video>
+        <figcaption>整箭展开、发动机拆解与发射 · 中文解说 · 01:49</figcaption>
+      </figure>
+      <div class="inmo-brief">
+        <h3>演示流程</h3>
+        <ol class="inmo-flow">
+          <li>整箭构型与级段展开</li>
+          <li>YF-77 发动机模块拆解</li>
+          <li>发射、分离与二级点火</li>
+        </ol>
+      </div>
+      </div>
+      <div class="inmo-stills" aria-label="火箭演示画面">
+      <figure><img src="media/inmo-stage.webp" alt="长征五号级段展开，画面显示助推器和各级段标注" loading="lazy"><figcaption>整箭结构与级段标注</figcaption></figure>
+      <figure><img src="media/inmo-engine.webp" alt="YF-77 发动机拆解与信息面板" loading="lazy"><figcaption>YF-77 发动机与资料板</figcaption></figure>
+      <figure><img src="media/inmo-launch.webp" alt="实时发射演出画面" loading="lazy"><figcaption>实时发射演出</figcaption></figure>
+      </div>
+    </section>
+    <section class="inmo-section" aria-labelledby="rocket-technical-title">
+      <div class="inmo-section-heading"><h3 id="rocket-technical-title">模型细节与交付验证</h3><p>流体模块、动画集成、连播检查</p></div>
+      <figure class="engine-frame">
+        <a href="media/inmo-yf77-fluid.webp" aria-label="打开 YF-77 流体模块原尺寸截图"><img src="media/inmo-yf77-fluid.webp" alt="YF-77 流体模块实录，蓝绿高亮标出液氢和液氧涡轮泵" width="1280" height="736" loading="lazy"></a>
+        <figcaption>流体模块 · 涡轮泵与管路高亮 <a href="media/inmo-yf77-fluid.webp">打开原尺寸截图</a></figcaption>
+      </figure>
+      <div class="inmo-details">
+      <section><h3>模型与技术标注</h3><p>核验整箭资产，按演示需要组织级段与部件。为 YF-77 自建模型，并为结构、流体、推进和控制模块配套部件标注与说明面板。</p></section>
+      <section><h3>动画与交互集成</h3><p>把整箭介绍、级段展开、发动机进场和各模块动画接入 Unity Animator。将触发、重播和复位纳入演示流程，以便按模块评审或完整播放。</p></section>
+      <section><h3>分阶段评审与验证</h3><p>按整箭模型、发动机模型、模块动画、发射与界面逐步提交评审，再做整体集成。交付方案包含提前集成预演和连续三轮连播检查。</p></section>
+      </div>
+    </section>
+  </article>
+</main>
+<footer><div class="wrap bar"><a href="index.html#freelance">返回作品集</a><a href="#main">回到页首</a></div></footer>
+</body>
+</html>
+

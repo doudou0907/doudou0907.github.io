@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f11">
+<meta name="description" content="技术美术作品集，收录自研视频动捕与自动穿模修复、Blender 与 Unreal Engine 渲染链路、《黑神话：悟空》拆解及近期游戏 Demo。">
+<title>技术美术作品集 · Technical Art</title>
+<link rel="stylesheet" href="portfolio.css?v=13">
+<script defer src="site.js?v=reel16"></script>
+<link rel="stylesheet" href="seek.css">
+<script defer src="seek.js"></script>
+<link rel="stylesheet" href="studio.css?v=21"><script defer src="studio.js?v=19"></script></head>
+<body id="top">
+<a class="skip" href="#main">跳到内容</a>
+<header><div class="wrap bar"><a class="brand" href="#top">Technical Art</a><nav aria-label="主导航"><a href="black-myth.html#plugins">ChatuTool</a><a href="#freelance">商业合作</a><a href="#works">全部项目</a></nav></div></header>
+<main id="main">
+<section class="stage" aria-labelledby="cover-title">
+<div class="orbit" role="group" aria-label="项目画廊"></div>
+<div class="intro"><div class="label">TECHNICAL ARTIST</div>
+<h1 id="cover-title">技术美术</h1>
+<p>动作处理 · 工具开发 · 实时渲染</p>
+<a class="play" href="media/showreel.mp4">播放集锦 <small>00:20</small></a></div>
+<div class="footline"><span>PORTFOLIO &nbsp; / &nbsp; 2026</span><a href="#works">浏览项目</a><span>BLENDER &nbsp; + &nbsp; UE &nbsp; + &nbsp; UNITY</span></div>
+</section><dialog id="reel" aria-label="作品集锦">
+  <form method="dialog"><span>疯虎毛发还原 ／ ARPop ／ 长征五号</span><button autofocus>关闭</button></form>
+  <video controls playsinline preload="none" src="media/showreel.mp4"></video>
+</dialog>
+<nav class="project-strip" id="works" aria-label="项目索引"><div class="wrap project-index">
+  <a href="#motion">动捕与修复</a><a href="#render">渲染链路</a><a href="#black-myth">解包与还原</a><a href="#freelance">独立商业项目</a>
+</div></nav>
+<section class="wrap works" aria-label="技术项目">
+  <article class="feature" id="motion">
+    <div>
+      <p class="eyebrow">Motion capture / 自研工具</p>
+      <h2>视频动捕与<br>自动穿模修复</h2>
+      <p>我开发了一套从视频提取动作、自动修复穿模的工具，累计处理 10,000+ 条动画数据，并带领团队累计完成 <strong>1,000+ 条 60s+</strong> 高精度精修动画。对照图以抬臂为例，展示肘部和手腕的轨迹变化。</p>
+      <p class="hint">拖动进度条，对比同一时刻的手臂位置。</p>
+    </div>
+    <div class="signature-demo">
+      <div class="pose-pair">
+        <figure><figcaption>修复前</figcaption><canvas width="300" height="310" id="pose-before"></canvas></figure>
+        <figure><figcaption>修复后</figcaption><canvas width="300" height="310" id="pose-after"></canvas></figure>
+      </div>
+      <div class="pose-timeline" hidden>
+        <button id="toggle">播放</button>
+        <input aria-label="动作进度" type="range" id="pose-frame" min="0" max="100" value="50">
+        <output for="pose-frame" id="pose-progress">50%</output>
+      </div>
+      <p class="pose-credit">动作原理示意</p>
+    </div>
+  </article>
+  <article id="render" aria-labelledby="pipeline-title">
+    <p class="eyebrow">Blender × Unreal Engine / 视频生成数据</p>
+    <h2 id="pipeline-title">三维数据生产与分布式渲染</h2>
+    <p class="pipeline-lead">主导搭建 Blender 多智能体场景生产管线，负责 UE 轨迹图与文字渲染链路，协助搭建 UE 人物重运镜和物品编辑链路。五条链路支持视频生成模型的运动控制、文字呈现与画面编辑。</p>
+    <a class="scene-entry" href="#blender-scenes">查看多智能体如何协同生产 · 52 秒演示 ↓</a>
+    <h3 class="owner-heading">负责搭建</h3>
+    <div class="output-grid">
+      <section><h3>Blender 重运镜</h3><p class="amount"><b>10</b>万条</p><p>批量生成同一场景的不同运镜版本，7 天完成交付，每条视频时长 45 秒。</p><a href="#blender">对比四种运镜方案 ↓</a></section>
+      <section><h3>UE 轨迹图</h3><p class="amount"><b>20</b>万组</p><p>搭建轨迹图生成链路，支持用户以图中轨迹控制角色的运动路径。</p></section>
+      <section><h3>UE 文字渲染</h3><p class="amount"><b>100</b>万条</p><p>批量渲染文字数据，提升可灵（Kling）生成视频的文字稳定性。</p></section>
+    </div>
+    <div class="co-output">
+      <h3>协助搭建</h3>
+      <div><h4>UE 人物重运镜</h4><strong>102 万条</strong><p>批量生成不同镜头运动下的人物视频，提升人物在不同运镜方式下的稳定性。</p></div>
+      <div><h4>UE 物品编辑</h4><strong>10 万条</strong><p>参与 UE 物品编辑数据的批量生产，10 天完成交付。</p></div>
+    </div>
+    <div class="distribution"><h3>分布式渲染</h3><p>团队使用 Deadline 将 Blender 和 Unreal Engine 渲染任务按帧段拆分，分发到多台机器并行渲染。我负责两端的渲染参数配置、异常定位与修复，并按交付规格设置视频编码码率。</p></div>
+  </article>
+  <article id="blender-scenes" aria-labelledby="scene-title">
+    <p class="eyebrow">BlenderCreator / 场景生产</p>
+    <h2 id="scene-title">多智能体协作的 3D 场景生产管线</h2>
+    <p>我将建模、组装、质检、运镜和上传拆分为 <strong>5 大核心模块及多个协同子 Agent</strong>，在资产制作和镜头生成之间设置独立质检闭环。每个通过审核的场景自动输出<strong>主视角和 16 组机位特写</strong>。</p>
+    <dl class="scene-process">
+      <div><dt>资产生成与组装</dt><dd>建模模块由多个子 Agent 协同检索高清参考图并调用 Blender MCP 构建模型；组装模块联动 BlenderKit 下载模型与场景素材，完成精细布景。</dd></div>
+      <div><dt>质量审核与返工</dt><dd>质检模块由专项子 Agent 分别审核模型与场景，将不合格任务退回对应建模或组装环节；复检通过后才进入镜头生成，避免问题资产流入批量渲染。</dd></div>
+      <div><dt>运镜与远端交付</dt><dd>运镜模块为同一场景生成多套相机运动轨迹并配置渲染参数；上传模块自动将产出文件校验并提交至远端。</dd></div>
+    </dl>
+    <figure>
+      <video controls playsinline preload="none" poster="media/blender-scenes.webp" src="media/blender-scenes.mp4" aria-label="BlenderCreator 场景批量生成演示"></video>
+      <figcaption><span>实机演示 · 00:52</span>
+        <div aria-label="视频章节" role="group"><button data-time="2">00:02 多机位渲染</button><button data-time="25">00:25 场景变化</button><button data-time="35">00:35 批量任务</button></div>
+      </figcaption>
+    </figure>
+  </article>
+  <article id="blender" class="feature">
+<div><p class="eyebrow">Blender / 镜头设计</p><h2>同一场景，四种运镜</h2>
+<p class="hint">固定场景与产品，改变相机运动轨迹。横向比较四种方案的构图差异，纵向查看各方案从首帧到中帧、尾帧的变化。</p>
+<div class="shot-list"><a href="media/reframe/01-02.webp" target="_blank" title="苔藓香水 · 冰块精华" aria-current="true">01-02</a><a href="media/reframe/03-04.webp" target="_blank" title="白色包装 · 金色精华" >03-04</a><a href="media/reframe/05-06.webp" target="_blank" title="植物精华 · 威士忌" >05-06</a><a href="media/reframe/07-08.webp" target="_blank" title="滴管精华 · 樱桃彩妆" >07-08</a><a href="media/reframe/09-10.webp" target="_blank" title="金环面霜 · 青柠饮品" >09-10</a><a href="media/reframe/11-12.webp" target="_blank" title="云端气垫 · 水面护肤" >11-12</a><a href="media/reframe/13-14.webp" target="_blank" title="暖光乳液 · 螺旋展台" >13-14</a><a href="media/reframe/15-16.webp" target="_blank" title="黑金口红 · 滴管精华" >15-16</a><a href="media/reframe/17-18.webp" target="_blank" title="红黑香水 · 红色口红" >17-18</a><a href="media/reframe/19-20.webp" target="_blank" title="织物展台 · 绿色气泡" >19-20</a><a href="media/reframe/rose.webp" target="_blank" title="花园回归 · 三色棱镜" >Rose Hour 07–08</a></div>
+<p class="shot-note">工程 01–20　F1 / F240 / F480</p></div>
+<figure><a class="shot-full" href="media/reframe/01-02.webp" target="_blank"><img loading="lazy" src="media/reframe/01-02.webp" alt="苔藓香水 · 冰块精华运镜对比"></a>
+<figcaption><strong aria-live="polite">苔藓香水 · 冰块精华</strong><a href="media/reframe/01-02.webp" target="_blank">查看原图 ↗</a></figcaption></figure></article>
+<style>
+#blender{border-top:1px solid var(--line);min-width:0}
+#blender .shot-list{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 14px}
+#blender .shot-list a{font:600 14px/40px Arial;padding:0 12px;border:1px solid var(--line);border-radius:5px}
+#blender .shot-list a[aria-current]{background:var(--red);color:white;border-color:var(--red)}
+#blender figcaption{display:flex;justify-content:space-between;gap:5px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+#blender figcaption a{color:var(--red)}
+#blender .shot-note{font-size:14px}
+#blender img{aspect-ratio:2010/2048;object-fit:contain;background:#151517;cursor:zoom-in}
+</style>
+<script>
+{
+const shots=[{"file":"media/reframe/01-02.webp","name":"苔藓香水 · 冰块精华","label":"工程 01-02"},{"file":"media/reframe/03-04.webp","name":"白色包装 · 金色精华","label":"工程 03-04"},{"file":"media/reframe/05-06.webp","name":"植物精华 · 威士忌","label":"工程 05-06"},{"file":"media/reframe/07-08.webp","name":"滴管精华 · 樱桃彩妆","label":"工程 07-08"},{"file":"media/reframe/09-10.webp","name":"金环面霜 · 青柠饮品","label":"工程 09-10"},{"file":"media/reframe/11-12.webp","name":"云端气垫 · 水面护肤","label":"工程 11-12"},{"file":"media/reframe/13-14.webp","name":"暖光乳液 · 螺旋展台","label":"工程 13-14"},{"file":"media/reframe/15-16.webp","name":"黑金口红 · 滴管精华","label":"工程 15-16"},{"file":"media/reframe/17-18.webp","name":"红黑香水 · 红色口红","label":"工程 17-18"},{"file":"media/reframe/19-20.webp","name":"织物展台 · 绿色气泡","label":"工程 19-20"},{"file":"media/reframe/rose.webp","name":"花园回归 · 三色棱镜","label":"Rose Hour 07–08"}],root=document.querySelector('#blender'),links=root.querySelectorAll('.shot-list a');
+links.forEach((link,i)=>link.onclick=e=>{
+if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+e.preventDefault();
+links.forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','true');
+const s=shots[i],img=root.querySelector('img');
+img.src=s.file;img.alt=s.name+'运镜对比';
+root.querySelectorAll('figure a').forEach(a=>a.href=s.file);
+root.querySelector('strong').textContent=s.name;
+root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 574　 三色棱镜 F575 / 647 / 720 · 第二列为 Rev2 母版':'工程 01–20　F1 / F240 / F480';
+});
+}
+</script>
+  <article id="black-myth">
+    <img src="media/black-myth/still-22.webp" alt="疯虎毛发还原效果" loading="lazy">
+    <div><p class="eyebrow">解包与还原 / ChatuTool</p>
+    <h2>黑神话：悟空</h2>
+    <p>我开发了 ChatuTool，从贴图反查模型和材质，在浏览器中预览动作，再通过 Blender 转换资产，批量导入 UE。</p>
+    <nav><a href="black-myth.html#clip-03">疯虎毛发</a><a href="black-myth.html#clip-09">开场 CG</a><a href="black-myth.html#plugins">工具演示 · 01:07</a><a href="black-myth.html">完整案例</a></nav></div>
+  </article>
+</section>
+<section class="wrap client-work" id="freelance" aria-labelledby="freelance-title">
+  <div class="section-head client-work-heading">
+    <h2 id="freelance-title">影目科技 INMO</h2>
+    <p>独立商业项目合作 · 2026.09–2026.10</p>
+  </div>
+  <div class="client-projects">
+    <article class="client-project" aria-labelledby="arpop-title">
+      <a class="client-project-link" href="inmo.html#arpop" aria-labelledby="arpop-title arpop-entry">
+        <img src="media/inmo-arpop-public-1.webp" alt="" loading="lazy">
+        <div class="client-project-copy">
+          <h3 id="arpop-title">ARPop · AR 消消乐</h3>
+          <p>Unity / C# 五关重力消除，包含 6DoF 空间锚定、戒指射线和 Boss 机制。</p>
+          <p class="client-project-result">Android APK 交付 · 62 项自动化测试通过</p>
+          <span class="client-project-cta"><span id="arpop-entry">看玩法演示与技术实现</span></span>
+        </div>
+      </a>
+    </article>
+    <article class="client-project" aria-labelledby="long-march-title">
+      <a class="client-project-link" href="inmo.html#long-march" aria-labelledby="long-march-title rocket-entry">
+        <img src="media/inmo-launch.webp" alt="" loading="lazy">
+        <div class="client-project-copy">
+          <h3 id="long-march-title">长征五号 · AR 火箭发射演示</h3>
+          <p>面向 AR 眼镜的火箭评审演示，包含整箭级段展开、YF-77 发动机拆解与实时发射演出。</p>
+          <span class="client-project-cta"><span id="rocket-entry">看发射演示与制作拆解</span></span>
+        </div>
+      </a>
+    </article>
+  </div>
+</section>
+  <section class="wrap workflow" id="workflow"><div><p class="eyebrow">EDITOR TOOLING / VALIDATION</p><h2>制作流程</h2></div><div><h3>UE 材质批量配置</h3><p>使用 Unreal Python 生成与重绑场景资源。材质预设工具先校验参数，再应用到当前关卡中的材质实例，并读回父材质、参数值和绑定。</p><h3>关卡验证</h3><p>用同机位截图检查可读性，用 PIE 验证运行行为，再用保存重载确认绑定。</p></div></section>
+<section class="wrap demo" id="game-demo" aria-labelledby="demo-title">
+    <div class="demo-heading">
+      <div>
+        <h3 id="demo-title">零界协议 · 游戏 Demo</h3>
+        <p>Unreal Engine 原型 · 游戏实机录屏待补</p>
+      </div>
+      <figure class="demo-film">
+        <video controls playsinline preload="none" poster="media/foundry-motion-poster.webp" src="media/foundry-motion.mp4" aria-label="Foundry 机械变形 UE 录屏"></video>
+        <figcaption>Foundry 机械变形 · UE 固定步长录屏 · 9 秒</figcaption>
+      </figure>
+    </div>
+    <details class="case" id="shader">
+      <summary>事件驱动的轨迹材质</summary>
+      <figure class="paired"><a class="image-link" href="media/solid.webp" aria-label="放大查看：轨迹实体表面的蓝色金属与细青缝"><img src="media/solid.webp" alt="轨迹实体表面的蓝色金属与细青缝" loading="lazy"></a><a class="image-link" href="media/route.webp" aria-label="放大查看：实时场景中的断续青色路线流光"><img src="media/route.webp" alt="实时场景中的断续青色路线流光" loading="lazy"></a><figcaption>左侧为实体材质，右侧为路线流光 · UE 截图</figcaption></figure>
+      <div class="case-copy"><p>把运动采样点换算成归一化弧长，再用 Custom Primitive Data 把数据传给各段材质。厚实体沿路径显露色阶与细缝，细路线用移动亮段表达方向。</p>
+      <dl><dt>数据与反馈</dt><dd>相邻网格段共享弧长坐标。反弹或运输受阻时，材质脉冲从事件位置沿路线双向传播。</dd><dt>Niagara 接入</dt><dd>基于引擎 RadialBurst 模板，替换渲染材质，接入触发、重复替换和重置清理。</dd><dt>证据</dt><dd>材质编译、运行时事件和屏幕反馈已做针对性检查。局部采样未显示明确的 GPU 耗时收益。</dd></dl></div>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap bar"><span>虞家铭 · 技术美术作品集 ｜ 18868737849 ｜ 3063981417@qq.com</span><a href="#top">回到顶部</a></div></footer>
+<dialog class="image-viewer" aria-labelledby="image-caption">
+  <form method="dialog"><button class="viewer-close" autofocus>关闭大图</button></form>
+  <figure><img alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
