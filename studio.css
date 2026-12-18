@@ -120,3 +120,39 @@ header nav{font-size:13px}
 .motion-videos .motion-note{color:#b6b8ba;font-size:14px;line-height:1.6;margin-top:6px;max-width:none}
 @media(max-width:860px){.motion-videos{grid-template-columns:1fr;gap:28px}}
 @media(max-width:720px){#motion-title{font-size:clamp(24px,6.7vw,36px);text-wrap:balance}}
+.project-index{grid-template-columns:repeat(5,1fr)}
+@media(max-width:640px){.project-index{display:flex;overflow-x:auto;gap:18px;white-space:nowrap;justify-content:flex-start;scrollbar-width:none}.project-index::-webkit-scrollbar{display:none}.project-index a{flex:0 0 auto;padding:14px 2px}}
+.resume-section{border-top:1px solid var(--line);padding-block:clamp(56px,7vw,110px)}
+.resume-head{display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
+.resume-bio h2{font-size:clamp(34px,4.2vw,64px);line-height:1.15;margin-bottom:10px}
+.resume-role{color:var(--red);font:600 15px/1.5 Arial,"Microsoft YaHei",sans-serif;letter-spacing:.03em;margin-top:0}
+.resume-summary{color:#c5c7c9;margin-top:16px;max-width:44em;line-height:1.75}
+.resume-contact{background:#14171a;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.resume-contact dl{display:grid;gap:10px}
+.resume-contact dl div{display:grid;grid-template-columns:48px 1fr;gap:10px;font-size:14.5px;border-bottom:1px solid #ffffff10;padding-bottom:9px}
+.resume-contact dl div:last-child{border-bottom:0;padding-bottom:0}
+.resume-contact dt{color:#8f9499;font-weight:500}
+.resume-contact dd{color:var(--ink)}
+.resume-contact dd a:hover{color:var(--red)}
+.resume-pdf-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:11px 18px;border-radius:8px;background:var(--red);color:#110d0a;font-weight:700;font-size:14.5px;transition:background .2s,transform .2s}
+.resume-pdf-btn:hover{background:#ff825e;color:#110d0a;transform:translateY(-2px)}
+.resume-block{margin-top:clamp(38px,4.8vw,64px)}
+.resume-subhead{font:600 14px/1.4 monospace;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.resume-skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.resume-skills article{background:#131619;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.resume-skills h4{margin:0 0 8px;font-size:16.5px;color:var(--ink)}
+.resume-skills p{margin:0;color:#bfc2c5;font-size:14.2px;line-height:1.68;max-width:none}
+.resume-timeline{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.resume-timeline li{display:grid;grid-template-columns:165px 1fr;gap:clamp(14px,2.5vw,32px);padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl-time{font:600 13.5px/1.5 monospace;color:#9ea3a8;white-space:nowrap}
+.tl-body h4{margin:0;font-size:17px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.tl-body h4 span{font-size:14px;font-weight:500;color:var(--red)}
+.tl-body p{margin:8px 0 0;color:#c3c5c7;font-size:14.5px;line-height:1.72;max-width:64em}
+.resume-edu-awards{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(36px,4.5vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+.edu-school{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:17px;color:var(--ink)}
+.edu-school span{font:600 13.5px monospace;color:#9ea3a8}
+.edu-desc{color:#bfc2c5;font-size:14.5px;margin-top:8px}
+.resume-awards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.resume-awards li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14.5px;color:#d0d2d4}
+.resume-awards strong{color:var(--red);white-space:nowrap}
+@media(max-width:860px){.resume-head,.resume-skills,.resume-edu-awards{grid-template-columns:1fr}.resume-timeline li{grid-template-columns:1fr;gap:6px}}

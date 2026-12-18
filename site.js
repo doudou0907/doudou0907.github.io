@@ -133,7 +133,7 @@ reel.addEventListener('close', () => film.pause());
 const projects = [...document.querySelectorAll('.project-index a')];
 function syncIndex() {
   const active = projects.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .37).pop();
-  const past = document.querySelector('#freelance').getBoundingClientRect().bottom < innerHeight * .37;
+  const past = document.querySelector('#about').getBoundingClientRect().bottom < innerHeight * .37;
   for (const link of projects) {
     if (!past && link === active) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
