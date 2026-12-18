@@ -10,7 +10,7 @@
 <script defer src="site.js?v=reel16"></script>
 <link rel="stylesheet" href="seek.css">
 <script defer src="seek.js"></script>
-<link rel="stylesheet" href="studio.css?v=21"><script defer src="studio.js?v=19"></script></head>
+<link rel="stylesheet" href="studio.css?v=22"><script defer src="studio.js?v=19"></script></head>
 <body id="top">
 <a class="skip" href="#main">跳到内容</a>
 <header><div class="wrap bar"><a class="brand" href="#top">Technical Art</a><nav aria-label="主导航"><a href="black-myth.html#plugins">ChatuTool</a><a href="#freelance">商业合作</a><a href="#works">全部项目</a></nav></div></header>
@@ -48,6 +48,18 @@
         <output for="pose-frame" id="pose-progress">50%</output>
       </div>
       <p class="pose-credit">动作原理示意</p>
+    </div>
+    <div class="motion-videos" aria-label="视频动捕对比与插件实机演示">
+      <figure>
+        <video controls playsinline preload="none" poster="media/motion-compare.webp" src="media/motion-compare.mp4" aria-label="四屏帧级同步对比：实拍、运镜克隆、UE直出与插件修复"></video>
+        <figcaption><strong>四屏帧级同步对比 · 实拍 × 运镜克隆 × UE 直出 × 插件修复</strong><span>00:42 · 1080P</span></figcaption>
+        <p class="motion-note">同源四屏对轨验证：对比 UE 原始动捕直出与 LingQ 插件精修效果，自动消除手臂躯干穿模并提升脚步接地稳定性。</p>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="media/motion-tool.webp" src="media/motion-tool.mp4" aria-label="LingQ 动画工具箱 UE 动捕一键修复演示"></video>
+        <figcaption><strong>LingQ 动画工具箱 1.3 · UE 动捕一键修复实机演示</strong><span>00:50 · 1080P</span></figcaption>
+        <p class="motion-note">UE 编辑器内完整工作流演示：从原始动捕穿模自动排查、骨骼轨迹修正到一键批量后处理输出。</p>
+      </figure>
     </div>
   </article>
   <article id="render" aria-labelledby="pipeline-title">
@@ -153,7 +165,6 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
     </article>
   </div>
 </section>
-  <section class="wrap workflow" id="workflow"><div><p class="eyebrow">EDITOR TOOLING / VALIDATION</p><h2>制作流程</h2></div><div><h3>UE 材质批量配置</h3><p>使用 Unreal Python 生成与重绑场景资源。材质预设工具先校验参数，再应用到当前关卡中的材质实例，并读回父材质、参数值和绑定。</p><h3>关卡验证</h3><p>用同机位截图检查可读性，用 PIE 验证运行行为，再用保存重载确认绑定。</p></div></section>
 <section class="wrap demo" id="game-demo" aria-labelledby="demo-title">
     <div class="demo-heading">
       <div>
