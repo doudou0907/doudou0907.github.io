@@ -121,15 +121,18 @@ if (toggle && poseFrame) {
   poseFrame.addEventListener('keydown', pausePose);
 }
 const reel = document.querySelector('#reel');
-const film = reel.querySelector('video');
-document.querySelector('.play').addEventListener('click', event => {
-  if (!reel.showModal || event.ctrlKey || event.metaKey) return;
-  event.preventDefault();
-  pausePose();
-  reel.showModal();
-  if (film.controls) film.play().catch(() => {});
-});
-reel.addEventListener('close', () => film.pause());
+const playBtn = document.querySelector('.play');
+if (reel && playBtn) {
+  const film = reel.querySelector('video');
+  playBtn.addEventListener('click', event => {
+    if (!reel.showModal || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    pausePose();
+    reel.showModal();
+    if (film.controls) film.play().catch(() => {});
+  });
+  reel.addEventListener('close', () => film.pause());
+}
 const projects = [...document.querySelectorAll('.project-index a')];
 function syncIndex() {
   const active = projects.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .37).pop();
