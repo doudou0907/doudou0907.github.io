@@ -17,10 +17,12 @@ for (const link of document.querySelectorAll('.image-link')) {
   });
 }
 
+const beforeCanvas = document.querySelector('#pose-before');
+const afterCanvas = document.querySelector('#pose-after');
 const poseFrame = document.querySelector('#pose-frame');
 const poseProgress = document.querySelector('#pose-progress');
-const beforePose = document.querySelector('#pose-before').getContext('2d');
-const afterPose = document.querySelector('#pose-after').getContext('2d');
+const beforePose = beforeCanvas ? beforeCanvas.getContext('2d') : null;
+const afterPose = afterCanvas ? afterCanvas.getContext('2d') : null;
 
 function drawPose(context, phase, repaired) {
   const {width, height} = context.canvas;
@@ -101,21 +103,23 @@ const toggle = document.querySelector('#toggle');
 let animation;
 function pausePose() {
   cancelAnimationFrame(animation);
-  toggle.textContent = '播放';
+  if (toggle) toggle.textContent = '播放';
 }
-toggle.addEventListener('click', () => {
-  if (toggle.textContent === '暂停') return pausePose();
-  toggle.textContent = '暂停';
-  const start = performance.now() - Number(poseFrame.value) * 40;
-  function advance(now) {
-    poseFrame.value = ((now - start) / 40) % 100;
-    poseFrame.dispatchEvent(new Event('input'));
+if (toggle && poseFrame) {
+  toggle.addEventListener('click', () => {
+    if (toggle.textContent === '暂停') return pausePose();
+    toggle.textContent = '暂停';
+    const start = performance.now() - Number(poseFrame.value) * 40;
+    function advance(now) {
+      poseFrame.value = ((now - start) / 40) % 100;
+      poseFrame.dispatchEvent(new Event('input'));
+      animation = requestAnimationFrame(advance);
+    }
     animation = requestAnimationFrame(advance);
-  }
-  animation = requestAnimationFrame(advance);
-});
-poseFrame.addEventListener('pointerdown', pausePose);
-poseFrame.addEventListener('keydown', pausePose);
+  });
+  poseFrame.addEventListener('pointerdown', pausePose);
+  poseFrame.addEventListener('keydown', pausePose);
+}
 const reel = document.querySelector('#reel');
 const film = reel.querySelector('video');
 document.querySelector('.play').addEventListener('click', event => {

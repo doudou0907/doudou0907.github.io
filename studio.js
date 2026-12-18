@@ -22,7 +22,7 @@ function preview(trigger,box,url){
 }
 const clips=[
  [22,'疯虎 · 毛发还原',3],[37,'火焰山土地',5],['inmo-yf77-model','长征五号 · 发动机','inmo-long-march-5','inmo.html#long-march'],[60,'紫云山',0,'black-myth.html#images'],
- [45,'寅虎',6],[9,'洞窟佛龛',0,'black-myth.html#images'],['motion-concept','视频动捕','motion-4panel-compare','#motion'],[14,'沙门村',0,'black-myth.html#images'],
+ [45,'寅虎',6],[9,'洞窟佛龛',0,'black-myth.html#images'],['motion-compare','视频动捕','motion-compare','#motion'],[14,'沙门村',0,'black-myth.html#images'],
  ['clip-09','开场 CG',9],['inmo-arpop-public-1','ARPop','inmo-arpop','inmo.html#arpop'],[53,'赤尻马猴',8],[32,'山门',0,'black-myth.html#images'],
  ['inmo-hero-launch','长征五号 · 发射','inmo-long-march-5','inmo.html#rocket-video'],[35,'赤髯龙',4],['reframe/13-14','Blender 重运镜',0,'#blender'],[48,'林地氛围',7]
 ];
@@ -63,10 +63,9 @@ document.querySelectorAll('.client-project-link').forEach((link,i)=>{
 
 
 
-for(const scope of document.querySelectorAll('#blender-scenes figure,[data-chapter-player]')){
- const film=scope.querySelector('video');
- const markers=[...scope.querySelectorAll('[data-time]')];
- if(!film||!markers.length)continue;
+{
+ const film=document.querySelector('#blender-scenes video');
+ const markers=[...document.querySelectorAll('#blender-scenes [data-time]')];
  let pending=null;
  function jumpScene(){
    if(pending===null||!film.controls||film.readyState<1)return;
