@@ -156,3 +156,6 @@ header nav{font-size:13px}
 .resume-awards li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14.5px;color:#d0d2d4}
 .resume-awards strong{color:var(--red);white-space:nowrap}
 @media(max-width:860px){.resume-head,.resume-skills,.resume-edu-awards{grid-template-columns:1fr}.resume-timeline li{grid-template-columns:1fr;gap:6px}}
+
+#black-myth{margin-block:clamp(42px,5vw,76px)}
+#freelance{border-top:1px solid var(--line)}

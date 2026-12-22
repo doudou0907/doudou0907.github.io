@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f11">
+<meta name="description" content="虞家铭 AI 游戏开发作品集：收录影目科技 INMO 商业 AR 游戏、UE5 动捕穿模修复插件 LingQ、ChatuTool 跨端工具链与 BlenderCreator 多智能体生产管线。">
+<title>虞家铭 · AI 游戏开发作品集</title>
+<link rel="stylesheet" href="portfolio.css?v=13">
+<script defer src="site.js?v=reel19"></script>
+<link rel="stylesheet" href="seek.css">
+<script defer src="seek.js"></script>
+<link rel="stylesheet" href="studio.css?v=24"><script defer src="studio.js?v=20"></script></head>
+<body id="top">
+<a class="skip" href="#main">跳到内容</a>
+<header><div class="wrap bar"><a class="brand" href="#top">AI Game Dev</a><nav aria-label="主导航"><a href="black-myth.html#plugins">ChatuTool</a><a href="#freelance">商业项目</a><a href="#about">关于与经历</a><a href="#works">全部项目</a></nav></div></header>
+<main id="main">
+<section class="stage" aria-labelledby="cover-title">
+<div class="orbit" role="group" aria-label="项目画廊"></div>
+<div class="intro"><div class="label">YU JIAMING · AI GAME DEVELOPER</div>
+<h1 id="cover-title">AI 游戏开发</h1>
+<p>Unity & UE 游戏研发 · 编辑器插件 · AI 工具赋能</p></div>
+<div class="footline"><span>PORTFOLIO &nbsp; / &nbsp; 2026</span><a href="#works">浏览项目</a><span>UNITY / C# &nbsp; + &nbsp; UE / C++ &nbsp; + &nbsp; PYTHON &nbsp; + &nbsp; AI</span></div>
+</section>
+<nav class="project-strip" id="works" aria-label="项目索引"><div class="wrap project-index">
+  <a href="#freelance">商业游戏与AR</a><a href="#motion">UE动捕与插件</a><a href="#black-myth">ChatuTool工具链</a><a href="#render">AI管线与渲染</a><a href="#about">关于与经历</a>
+</div></nav>
+<section class="wrap client-work" id="freelance" aria-labelledby="freelance-title">
+  <div class="section-head client-work-heading">
+    <h2 id="freelance-title">影目科技 INMO</h2>
+    <p>独立商业项目合作 · 2026.09–2026.10</p>
+  </div>
+  <div class="client-projects">
+    <article class="client-project" aria-labelledby="arpop-title">
+      <a class="client-project-link" href="inmo.html#arpop" aria-labelledby="arpop-title arpop-entry">
+        <img src="media/inmo-arpop-public-1.webp" alt="" loading="lazy">
+        <div class="client-project-copy">
+          <h3 id="arpop-title">ARPop · AR 消消乐</h3>
+          <p>Unity / C# 五关重力消除，包含 6DoF 空间锚定、戒指射线和 Boss 机制。</p>
+          <p class="client-project-result">Android APK 交付 · 62 项自动化测试通过</p>
+          <span class="client-project-cta"><span id="arpop-entry">看玩法演示与技术实现</span></span>
+        </div>
+      </a>
+    </article>
+    <article class="client-project" aria-labelledby="long-march-title">
+      <a class="client-project-link" href="inmo.html#long-march" aria-labelledby="long-march-title rocket-entry">
+        <img src="media/inmo-launch.webp" alt="" loading="lazy">
+        <div class="client-project-copy">
+          <h3 id="long-march-title">长征五号 · AR 火箭发射演示</h3>
+          <p>面向 AR 眼镜的火箭评审演示，包含整箭级段展开、YF-77 发动机拆解与实时发射演出。</p>
+          <span class="client-project-cta"><span id="rocket-entry">看发射演示与制作拆解</span></span>
+        </div>
+      </a>
+    </article>
+  </div>
+</section>
+<section class="wrap works" aria-label="动捕与引擎插件">
+  <article id="motion" class="motion-section" aria-labelledby="motion-title">
+    <p class="eyebrow">Motion capture / 自研工具</p>
+    <h2 id="motion-title">视频动捕与自动穿模修复</h2>
+    <p class="motion-lead">基于 UE5 视频动捕链路，我自研了自动穿模修复与批量后处理插件（<strong>LingQ 动画工具箱</strong>），累计处理 <strong>10,000+ 条</strong>动画数据，并带领团队累计完成 <strong>1,000+ 条 60s+</strong> 高精度精修动画。</p>
+    <div class="motion-videos" aria-label="视频动捕对比与插件实机演示">
+      <figure>
+        <video controls playsinline preload="none" poster="media/motion-compare.webp" src="media/motion-compare.mp4" aria-label="四屏帧级同步对比：实拍、运镜克隆、UE直出与插件修复"></video>
+        <figcaption><strong>四屏帧级同步对比 · 实拍 × 运镜克隆 × UE 直出 × 插件修复</strong><span>00:42 · 1080P</span></figcaption>
+        <p class="motion-note">同源四屏对轨验证：对比 UE 原始动捕直出与 LingQ 插件精修效果，自动消除手臂躯干穿模并提升脚步接地稳定性。</p>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="media/motion-tool.webp" src="media/motion-tool.mp4" aria-label="LingQ 动画工具箱 UE 动捕一键修复演示"></video>
+        <figcaption><strong>LingQ 动画工具箱 1.3 · UE 动捕一键修复实机演示</strong><span>00:50 · 1080P</span></figcaption>
+        <p class="motion-note">UE 编辑器内完整工作流演示：从原始动捕穿模自动排查、骨骼轨迹修正到一键批量后处理输出。</p>
+      </figure>
+    </div>
+  </article>
+</section>
+<section class="wrap works" aria-label="跨引擎工具链与还原">
+  <article id="black-myth">
+    <img src="media/black-myth/still-22.webp" alt="疯虎毛发还原效果" loading="lazy">
+    <div><p class="eyebrow">解包与还原 / ChatuTool</p>
+    <h2>黑神话：悟空</h2>
+    <p>我开发了 ChatuTool，从贴图反查模型和材质，在浏览器中预览动作，再通过 Blender 转换资产，批量导入 UE。</p>
+    <nav><a href="black-myth.html#clip-03">疯虎毛发</a><a href="black-myth.html#clip-09">开场 CG</a><a href="black-myth.html#plugins">工具演示 · 01:07</a><a href="black-myth.html">完整案例</a></nav></div>
+  </article>
+</section>
+<section class="wrap works" aria-label="多智能体与渲染管线">
+  <article id="render" aria-labelledby="pipeline-title">
+    <p class="eyebrow">Blender × Unreal Engine / 视频生成数据</p>
+    <h2 id="pipeline-title">三维数据生产与分布式渲染</h2>
+    <p class="pipeline-lead">主导搭建 Blender 多智能体场景生产管线，并协助搭建 Blender 重运镜、UE 轨迹图、文字渲染、人物重运镜与物品编辑五条大规模渲染链路，支持视频生成模型的运动控制、文字呈现与画面编辑。</p>
+    <a class="scene-entry" href="#blender-scenes">查看多智能体如何协同生产 · 52 秒演示 ↓</a>
+    <h3 class="owner-heading">协助搭建</h3>
+    <div class="output-grid">
+      <section><h3>Blender 重运镜</h3><p class="amount"><b>10</b>万条</p><p>批量生成同一场景的不同运镜版本，7 天完成交付，每条视频时长 45 秒。</p><a href="#blender">对比四种运镜方案 ↓</a></section>
+      <section><h3>UE 轨迹图</h3><p class="amount"><b>20</b>万组</p><p>协助搭建轨迹图生成链路，支持用户以图中轨迹控制角色的运动路径。</p></section>
+      <section><h3>UE 文字渲染</h3><p class="amount"><b>100</b>万条</p><p>批量渲染文字数据，提升可灵（Kling）生成视频的文字稳定性。</p></section>
+    </div>
+    <div class="co-output">
+      <h3>其他协助链路</h3>
+      <div><h4>UE 人物重运镜</h4><strong>102 万条</strong><p>批量生成不同镜头运动下的人物视频，提升人物在不同运镜方式下的稳定性。</p></div>
+      <div><h4>UE 物品编辑</h4><strong>10 万条</strong><p>参与 UE 物品编辑数据的批量生产，10 天完成交付。</p></div>
+    </div>
+    <div class="distribution"><h3>分布式渲染</h3><p>团队使用 Deadline 结合无头模式（Headless）将 Blender 和 Unreal Engine 渲染任务按帧段拆分，分发到多台机器并行渲染；我通过 Blender Python 实现批量生成，并协助两端的渲染参数配置、异常定位修复与视频编码码率设置。</p></div>
+  </article>
+  <article id="blender-scenes" aria-labelledby="scene-title">
+    <p class="eyebrow">BlenderCreator / 场景生产</p>
+    <h2 id="scene-title">多智能体协作的 3D 场景生产管线</h2>
+    <p>我将建模、组装、质检、运镜和上传拆分为 <strong>5 大核心模块及多个协同子 Agent</strong>，在资产制作和镜头生成之间设置独立质检闭环。每个通过审核的场景自动输出<strong>主视角和 16 组机位特写</strong>。</p>
+    <dl class="scene-process">
+      <div><dt>资产生成与组装</dt><dd>建模模块由多个子 Agent 协同检索高清参考图并调用 Blender MCP 构建模型；组装模块联动 BlenderKit 下载模型与场景素材，完成精细布景。</dd></div>
+      <div><dt>质量审核与返工</dt><dd>质检模块由专项子 Agent 分别审核模型与场景，将不合格任务退回对应建模或组装环节；复检通过后才进入镜头生成，避免问题资产流入批量渲染。</dd></div>
+      <div><dt>运镜与远端交付</dt><dd>运镜模块为同一场景生成多套相机运动轨迹并配置渲染参数；上传模块自动将产出文件校验并提交至远端。</dd></div>
+    </dl>
+    <figure>
+      <video controls playsinline preload="none" poster="media/blender-scenes.webp" src="media/blender-scenes.mp4" aria-label="BlenderCreator 场景批量生成演示"></video>
+      <figcaption><span>实机演示 · 00:52</span>
+        <div aria-label="视频章节" role="group"><button data-time="2">00:02 多机位渲染</button><button data-time="25">00:25 场景变化</button><button data-time="35">00:35 批量任务</button></div>
+      </figcaption>
+    </figure>
+  </article>
+  <article id="blender" class="feature">
+<div><p class="eyebrow">Blender / 镜头设计</p><h2>同一场景，四种运镜</h2>
+<p class="hint">固定场景与产品，改变相机运动轨迹。横向比较四种方案的构图差异，纵向查看各方案从首帧到中帧、尾帧的变化。</p>
+<div class="shot-list"><a href="media/reframe/01-02.webp" target="_blank" title="苔藓香水 · 冰块精华" aria-current="true">01-02</a><a href="media/reframe/03-04.webp" target="_blank" title="白色包装 · 金色精华" >03-04</a><a href="media/reframe/05-06.webp" target="_blank" title="植物精华 · 威士忌" >05-06</a><a href="media/reframe/07-08.webp" target="_blank" title="滴管精华 · 樱桃彩妆" >07-08</a><a href="media/reframe/09-10.webp" target="_blank" title="金环面霜 · 青柠饮品" >09-10</a><a href="media/reframe/11-12.webp" target="_blank" title="云端气垫 · 水面护肤" >11-12</a><a href="media/reframe/13-14.webp" target="_blank" title="暖光乳液 · 螺旋展台" >13-14</a><a href="media/reframe/15-16.webp" target="_blank" title="黑金口红 · 滴管精华" >15-16</a><a href="media/reframe/17-18.webp" target="_blank" title="红黑香水 · 红色口红" >17-18</a><a href="media/reframe/19-20.webp" target="_blank" title="织物展台 · 绿色气泡" >19-20</a><a href="media/reframe/rose.webp" target="_blank" title="花园回归 · 三色棱镜" >Rose Hour 07–08</a></div>
+<p class="shot-note">工程 01–20　F1 / F240 / F480</p></div>
+<figure><a class="shot-full" href="media/reframe/01-02.webp" target="_blank"><img loading="lazy" src="media/reframe/01-02.webp" alt="苔藓香水 · 冰块精华运镜对比"></a>
+<figcaption><strong aria-live="polite">苔藓香水 · 冰块精华</strong><a href="media/reframe/01-02.webp" target="_blank">查看原图 ↗</a></figcaption></figure></article>
+<style>
+#blender{border-top:1px solid var(--line);min-width:0}
+#blender .shot-list{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 14px}
+#blender .shot-list a{font:600 14px/40px Arial;padding:0 12px;border:1px solid var(--line);border-radius:5px}
+#blender .shot-list a[aria-current]{background:var(--red);color:white;border-color:var(--red)}
+#blender figcaption{display:flex;justify-content:space-between;gap:5px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+#blender figcaption a{color:var(--red)}
+#blender .shot-note{font-size:14px}
+#blender img{aspect-ratio:2010/2048;object-fit:contain;background:#151517;cursor:zoom-in}
+</style>
+<script>
+{
+const shots=[{"file":"media/reframe/01-02.webp","name":"苔藓香水 · 冰块精华","label":"工程 01-02"},{"file":"media/reframe/03-04.webp","name":"白色包装 · 金色精华","label":"工程 03-04"},{"file":"media/reframe/05-06.webp","name":"植物精华 · 威士忌","label":"工程 05-06"},{"file":"media/reframe/07-08.webp","name":"滴管精华 · 樱桃彩妆","label":"工程 07-08"},{"file":"media/reframe/09-10.webp","name":"金环面霜 · 青柠饮品","label":"工程 09-10"},{"file":"media/reframe/11-12.webp","name":"云端气垫 · 水面护肤","label":"工程 11-12"},{"file":"media/reframe/13-14.webp","name":"暖光乳液 · 螺旋展台","label":"工程 13-14"},{"file":"media/reframe/15-16.webp","name":"黑金口红 · 滴管精华","label":"工程 15-16"},{"file":"media/reframe/17-18.webp","name":"红黑香水 · 红色口红","label":"工程 17-18"},{"file":"media/reframe/19-20.webp","name":"织物展台 · 绿色气泡","label":"工程 19-20"},{"file":"media/reframe/rose.webp","name":"花园回归 · 三色棱镜","label":"Rose Hour 07–08"}],root=document.querySelector('#blender'),links=root.querySelectorAll('.shot-list a');
+links.forEach((link,i)=>link.onclick=e=>{
+if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+e.preventDefault();
+links.forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','true');
+const s=shots[i],img=root.querySelector('img');
+img.src=s.file;img.alt=s.name+'运镜对比';
+root.querySelectorAll('figure a').forEach(a=>a.href=s.file);
+root.querySelector('strong').textContent=s.name;
+root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 574　 三色棱镜 F575 / 647 / 720 · 第二列为 Rev2 母版':'工程 01–20　F1 / F240 / F480';
+});
+}
+</script>
+</section>
+<section class="wrap resume-section" id="about" aria-labelledby="about-title">
+  <div class="resume-head">
+    <div class="resume-bio">
+      <p class="eyebrow">Profile &amp; Resume / 关于与履历</p>
+      <h2 id="about-title">虞家铭</h2>
+      <p class="resume-role">AI 游戏开发工程师（客户端 / AI 研发工具） · 意向城市：北京 / 上海 / 杭州 / 深圳 / 广州</p>
+      <p class="resume-summary">专注 Unity / Unreal Engine 游戏客户端开发与 AI 赋能游戏研发管线。具备商业 AR/VR 游戏 0-1 完整交付、62 项自动化测试闭环、UE5 动捕修复插件自研及 LLM / MCP 多智能体自动化管线实战经验，擅长将 AI 代码生成（Code-Gen）与 Agent 能力深度融入游戏开发全流程。</p>
+    </div>
+    <aside class="resume-contact" aria-label="联系方式与简历下载">
+      <dl>
+        <div><dt>电话</dt><dd><a href="tel:18868737849">18868737849</a></dd></div>
+        <div><dt>微信</dt><dd>Ymcming</dd></div>
+        <div><dt>邮箱</dt><dd><a href="mailto:3063981417@qq.com">3063981417@qq.com</a></dd></div>
+        <div><dt>学历</dt><dd>浙江农林大学 · 数字媒体艺术（2022.09–2026.06）</dd></div>
+      </dl>
+      <a class="resume-pdf-btn" href="media/resume-game-dev.pdf" target="_blank" rel="noopener">查看 / 下载「AI 游戏开发工程师」简历 PDF ↗</a>
+    </aside>
+  </div>
+
+  <div class="resume-block">
+    <h3 class="resume-subhead">核心技能</h3>
+    <div class="resume-skills">
+      <article>
+        <h4>Unity / UE 客户端开发</h4>
+        <p>熟练掌握 Unity（C# / Animator / URP / Android APK 交付）与 UE5（C++ 与蓝图混编 / 材质 / Niagara）；具备 6DoF 空间交互、射线物理预测、关卡状态机与 VR/AR 帧率优化落地经验。</p>
+      </article>
+      <article>
+        <h4>AI Coding 与 Agent 管线</h4>
+        <p>熟练使用 Prompt Engineering、AI 代码生成（Code-Gen）与 AI Skill 加速游戏工具与脚本开发；主导搭建 BlenderCreator 多智能体系统，跑通 Tripo → Claude/Opus + Blender MCP → Unity / UE 流程。</p>
+      </article>
+      <article>
+        <h4>跨端工具链与自动化测试</h4>
+        <p>熟练使用 C#、Python（Unreal Editor Python / bpy）与 Three.js 开发编辑器插件与批量自动化脚本；具备 62 项自动化测试验收、Deadline 无头模式批处理与异常排查经验。</p>
+      </article>
+      <article>
+        <h4>游戏动画与实时渲染</h4>
+        <p>熟悉 UE5 视频动捕后处理与穿模修复插件开发（LingQ）、Groom 毛发与 Shader 表现，能高效协同程序、美术与策划推动游戏版本迭代。</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="resume-block">
+    <h3 class="resume-subhead">工作与项目经历</h3>
+    <ol class="resume-timeline">
+      <li>
+        <div class="tl-time">2026.09 – 2026.10</div>
+        <div class="tl-body">
+          <h4>影目科技 INMO<span>独立客户端开发与交付（AR 游戏与演出）</span></h4>
+          <p>独立负责 Unity/C# 商业 AR 消消乐 ARPop 客户端开发（6DoF 锚定、戒指射线反弹预测、5 关 + Boss 战、62 项自动化测试通过，获官方预热与 VR 陀螺报道）及长征五号 AR 火箭演示（AI+Blender MCP→Unity Animator 连续三轮连播验收）。</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-time">2026.06 – 至今</div>
+        <div class="tl-body">
+          <h4>北京快手科技有限公司 · 可灵 AI 部<span>技术美术 / UE 数据动作组组长（外包）</span></h4>
+          <p>基于 UE5 视频动捕链路自研 LingQ 动画工具箱插件处理 10,000+ 条动画、带队完成 1,000+ 条 60s+ 精修；主导搭建 BlenderCreator 多智能体场景管线；协助搭建 5 条大规模 3D/视频渲染链路与 Deadline 无头批处理。</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-time">2025.12 – 2026.05</div>
+        <div class="tl-body">
+          <h4>上海视衍科技有限公司<span>Unity 开发 / 技术美术实习（VR 音乐游戏）</span></h4>
+          <p>从 0 到 1 参与全球首款多乐器 VR 音乐教学游戏研发与上线，负责交互反馈、Shader 特效、VR 性能优化与 Unity 编辑器提效工具开发。</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-time">2024.08 – 2024.11</div>
+        <div class="tl-body">
+          <h4>为实空间计算（杭州）电梯科技有限公司<span>XR 交互开发 / 技术美术实习</span></h4>
+          <p>负责 Apple Vision Pro 与 YVR 端 XR 电梯交互功能开发、场景特效与美术流程制定，独立完成 Aximmetry 设备搭建。</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-time">2024.06 – 2024.08</div>
+        <div class="tl-body">
+          <h4>浙江凌迪数字科技有限公司（Style 3D）<span>UE 蓝图开发实习</span></h4>
+          <p>参与 Kering、Anta、Decathlon 商业交互程序研发，负责 UE 蓝图交互、材质特效与辅助工具开发。</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-time">2024.02 – 2024.03</div>
+        <div class="tl-body">
+          <h4>杭州海关技术中心<span>三维建模与交互开发实习</span></h4>
+          <p>负责基于全息成像技术的跨境异宠三维建模与交互展示程序编写。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="resume-edu-awards">
+    <div>
+      <h3 class="resume-subhead">教育背景</h3>
+      <p class="edu-school"><strong>浙江农林大学</strong><span>2022.09 – 2026.06</span></p>
+      <p class="edu-desc">数字媒体艺术（本科）｜主修：游戏设计、三维建模、交互开发、实时渲染</p>
+    </div>
+    <div>
+      <h3 class="resume-subhead">竞赛获奖</h3>
+      <ul class="resume-awards">
+        <li><span>2025 年 全国大学生数字媒体科技作品及创意竞赛（游戏交互类）</span><strong>国赛三等奖</strong></li>
+        <li><span>2024 年 中国好创意暨全国数字艺术设计大赛（游戏类）</span><strong>国赛二等奖 ×2</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap bar"><span>虞家铭 · AI 游戏开发作品集 ｜ 电话 18868737849 ｜ 微信 Ymcming ｜ 3063981417@qq.com</span><a href="#top">回到顶部</a></div></footer>
+<dialog class="image-viewer" aria-labelledby="image-caption">
+  <form method="dialog"><button class="viewer-close" autofocus>关闭大图</button></form>
+  <figure><img alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+</body>
+</html>
