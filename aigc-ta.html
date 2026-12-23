@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0f11">
-<meta name="description" content="虞家铭 AIGC 技术美术作品集：收录 BlenderCreator 多智能体商业视觉管线、《黑神话：悟空》53 组毛发与关卡还原、UE5 动捕修复插件 LingQ 及商业 AR/VR 渲染落地。">
+<meta name="description" content="虞家铭 AIGC 技术美术作品集：收录 BlenderCreator 多智能体商业视觉管线、《黑神话：悟空》53 组毛发与关卡还原、UE5 动捕修复插件 AnimX 及商业 AR/VR 渲染落地。">
 <title>虞家铭 · AIGC 技术美术作品集</title>
 <link rel="stylesheet" href="portfolio.css?v=13">
 <script defer src="site.js?v=reel19"></script>
@@ -29,16 +29,16 @@
   <article id="render" aria-labelledby="pipeline-title">
     <p class="eyebrow">Blender × Unreal Engine / 视频生成数据</p>
     <h2 id="pipeline-title">三维数据生产与分布式渲染</h2>
-    <p class="pipeline-lead">主导 Blender 自动化场景与 10 万条重运镜生产链路，并协助 4 条 UE 百万级视频生成渲染链路与 Deadline 分布式批渲。</p>
+    <p class="pipeline-lead">主导 Blender 自动化场景与十万级重运镜生产链路，并协助多条 UE 百万级视频生成渲染链路与 Deadline 分布式批渲。</p>
 
     <h3 class="owner-heading owner-lead">主导搭建</h3>
     <div class="lead-owner-card">
       <div class="lead-owner-metric">
         <h4>Blender 重运镜</h4>
-        <p class="amount"><b>10</b>万条</p>
+        <p class="amount"><b>10</b>万+条</p>
       </div>
       <div class="lead-owner-copy">
-        <p>主导从自动布景、质检打回到四机位轨迹求解的 Blender 无头批量生产，7 天完成交付，单条视频 45 秒。</p>
+        <p>主导从自动布景、质检打回到四机位轨迹求解的 Blender 无头批量生产链路，实现同一场景多套长镜头运镜的高效批量交付。</p>
         <div class="lead-owner-links">
           <a href="#blender-scenes">查看个人重构开源插件 ↓</a>
           <a href="#blender">对比 11 组四种运镜方案 ↓</a>
@@ -46,15 +46,15 @@
       </div>
     </div>
 
-    <h3 class="owner-heading">协助搭建 · UE 渲染链路</h3>
+    <h3 class="owner-heading">协助搭建 · UE 大规模渲染链路</h3>
     <div class="output-grid">
-      <section><h3>UE 人物重运镜</h3><p class="amount"><b>102</b>万条</p><p>协助批量生成多运镜下的人物视频，提升复杂镜头中的主体稳定性。</p></section>
-      <section><h3>UE 文字渲染</h3><p class="amount"><b>100</b>万条</p><p>协助批量渲染文字数据，提升可灵（Kling）生成视频的文字稳定性。</p></section>
-      <section><h3>UE 轨迹图</h3><p class="amount"><b>20</b>万组</p><p>协助搭建轨迹图生成链路，支持以运动轨迹控制角色路径。</p></section>
+      <section><h3>UE 人物重运镜</h3><p class="amount"><b>百万</b>级</p><p>协助批量生成多运镜下的人物视频数据，支撑复杂镜头中的人物一致性。</p></section>
+      <section><h3>UE 文字渲染</h3><p class="amount"><b>百万</b>级</p><p>协助批量渲染场景文字数据，支撑视频生成中的文字清晰度与稳定性。</p></section>
+      <section><h3>UE 轨迹图</h3><p class="amount"><b>数十万</b>组</p><p>协助搭建运动轨迹数据链路，支撑镜头与角色的轨迹控制能力。</p></section>
     </div>
     <div class="co-output">
       <h3>其他 UE 协助</h3>
-      <div><h4>UE 物品编辑</h4><strong>10 万条</strong><p>协助参与 UE 物品编辑数据批量生产，10 天交付。</p></div>
+      <div><h4>UE 物品编辑</h4><strong>十万级</strong><p>协助参与 UE 场景物品编辑数据的自动化批量生产与交付。</p></div>
     </div>
     <div class="distribution"><h3>分布式渲染</h3><p>基于 Deadline + 无头模式（Headless）按帧段多机并行：我主导 Blender 端 Python 批量生成，并协助 UE 端渲染参数配置、异常排查与视频码率调优。</p></div>
   </article>
@@ -294,16 +294,16 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
   <article id="motion" class="motion-section" aria-labelledby="motion-title">
     <p class="eyebrow">Motion capture / 自研工具</p>
     <h2 id="motion-title">视频动捕与自动穿模修复</h2>
-    <p class="motion-lead">基于 UE5 视频动捕链路，我自研了自动穿模修复与批量后处理插件（<strong>LingQ 动画工具箱</strong>），累计处理 <strong>10,000+ 条</strong>动画数据，并带领团队累计完成 <strong>1,000+ 条 60s+</strong> 高精度精修动画。</p>
+    <p class="motion-lead">基于 UE5 视频动捕链路，我自研了自动穿模修复与批量后处理插件（<strong>AnimX 动画工具箱</strong>），累计处理 <strong>10,000+ 条</strong>动画数据，并带领团队累计完成 <strong>1,000+ 条 60s+</strong> 高精度精修动画。</p>
     <div class="motion-videos" aria-label="视频动捕对比与插件实机演示">
       <figure>
         <video controls playsinline preload="none" poster="media/motion-compare.webp" src="media/motion-compare.mp4" aria-label="四屏帧级同步对比：实拍、运镜克隆、UE直出与插件修复"></video>
         <figcaption><strong>四屏帧级同步对比 · 实拍 × 运镜克隆 × UE 直出 × 插件修复</strong><span>00:42 · 1080P</span></figcaption>
-        <p class="motion-note">同源四屏对轨验证：对比 UE 原始动捕直出与 LingQ 插件精修效果，自动消除手臂躯干穿模并提升脚步接地稳定性。</p>
+        <p class="motion-note">同源四屏对轨验证：对比 UE 原始动捕直出与 AnimX 插件精修效果，自动消除手臂躯干穿模并提升脚步接地稳定性。</p>
       </figure>
       <figure>
-        <video controls playsinline preload="none" poster="media/motion-tool.webp" src="media/motion-tool.mp4" aria-label="LingQ 动画工具箱 UE 动捕一键修复演示"></video>
-        <figcaption><strong>LingQ 动画工具箱 1.3 · UE 动捕一键修复实机演示</strong><span>00:50 · 1080P</span></figcaption>
+        <video controls playsinline preload="none" poster="media/motion-tool.webp?v=2" src="media/motion-tool.mp4?v=2" aria-label="AnimX 动画工具箱 UE 动捕一键修复演示"></video>
+        <figcaption><strong>AnimX 动画工具箱 1.3 · UE 动捕一键修复实机演示</strong><span>00:50 · 1080P</span></figcaption>
         <p class="motion-note">UE 编辑器内完整工作流演示：从原始动捕穿模自动排查、骨骼轨迹修正到一键批量后处理输出。</p>
       </figure>
     </div>
@@ -394,7 +394,7 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
         <div class="tl-time">2026.06 – 至今</div>
         <div class="tl-body">
           <h4>北京快手科技有限公司 · 可灵 AI 部<span>技术美术 / UE 数据动作组组长（外包）</span></h4>
-          <p>主导搭建 BlenderCreator 多智能体 3D 场景生产管线与 11 组商业产品 4 运镜矩阵；基于 UE5 动捕自研 LingQ 穿模修复插件处理 10,000+ 条动画并带队精修 1,000+ 条 60s+ 动画；协助搭建 5 条大规模渲染链路与 Deadline 无头批处理。</p>
+          <p>主导搭建 BlenderCreator 多智能体 3D 场景生产管线与 11 组商业产品 4 运镜矩阵；基于 UE5 动捕自研 AnimX 穿模修复插件处理 10,000+ 条动画并带队精修 1,000+ 条 60s+ 动画；协助搭建 5 条大规模渲染链路与 Deadline 无头批处理。</p>
         </div>
       </li>
       <li>
