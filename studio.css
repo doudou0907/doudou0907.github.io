@@ -98,7 +98,7 @@ header nav{font-size:13px}
 #scene-title+p{max-width:54em}
 #scene-title+p strong{color:var(--ink)}
 .scene-process{margin-top:22px;border-bottom:1px solid var(--line)}
-.scene-process div{display:grid;grid-template-columns:8em 1fr;border-top:1px solid var(--line);padding:13px 0}
+.scene-process div{display:grid;grid-template-columns:9.2em 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0}
 .scene-process dt{color:var(--red)}
 .scene-process dd{color:#ced0d1;max-width:60em}
 @media(max-width:640px){.scene-process div{grid-template-columns:1fr;gap:4px}#scene-title{font-size:clamp(26px,6.5vw,34px);text-wrap:balance}}
