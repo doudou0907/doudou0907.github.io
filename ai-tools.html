@@ -38,7 +38,7 @@
         <p class="amount"><b>10</b>万+条</p>
       </div>
       <div class="lead-owner-copy">
-        <p>主导从自动布景、质检打回到四机位轨迹求解的 Blender 无头批量生产链路，实现同一场景多套长镜头运镜的高效批量交付。</p>
+        <p>主导从自动布景、质检打回到四机位轨迹规划的 Blender 批量生产链路，实现同一场景多套长镜头运镜的高效批量交付。</p>
         <div class="lead-owner-links">
           <a href="#blender-scenes">查看个人重构开源插件 ↓</a>
           <a href="#blender">对比 11 组四种运镜方案 ↓</a>
@@ -56,13 +56,13 @@
       <h3>其他 UE 协助</h3>
       <div><h4>UE 物品编辑</h4><strong>十万级</strong><p>协助参与 UE 场景物品编辑数据的自动化批量生产与交付。</p></div>
     </div>
-    <div class="distribution"><h3>分布式渲染</h3><p>基于 Deadline + 无头模式（Headless）按帧段多机并行：我主导 Blender 端 Python 批量生成，并协助 UE 端渲染参数配置、异常排查与视频码率调优。</p></div>
+    <div class="distribution"><h3>分布式渲染</h3><p>基于 Deadline 集群按帧段多机并行：我主导 Blender 端 Python 批量生成，并协助 UE 端渲染参数配置、异常排查与视频码率调优。</p></div>
   </article>
 
   <article id="blender-scenes" aria-labelledby="scene-title">
     <p class="eyebrow">个人开源重构 · BlenderCreator-Pipeline / MIT · Blender 5.3 插件 v0.1.0</p>
     <h2 id="scene-title">多智能体 3D 批量生成、运镜与美学审查插件</h2>
-    <p>基于上述生产方法论个人独立重构的通用 <strong>Blender 5.3 原生插件</strong>（零业务依赖，全部场景与测试独立构建）。按需求由多 Agent 自动完成建模布景、零穿模体检、独立美学审查与四机位 45 秒 Cycles 批渲。</p>
+    <p>基于上述生产方法论个人独立重构的通用 <strong>Blender 5.3 原生插件</strong>（零业务依赖，全部场景独立构建）。按需求由多 Agent 自动完成建模布景、自动穿模体检、独立美学审查与四机位 45 秒 Cycles 批渲。</p>
     <div class="bc-actions">
       <a class="bc-btn bc-btn-primary" href="https://github.com/doudou0907/BlenderCreator-Pipeline" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
       <a class="bc-btn" href="https://github.com/doudou0907/BlenderCreator-Pipeline/releases/tag/v0.1.0" target="_blank" rel="noopener">下载 Blender 5.3 插件 ZIP ↗</a>
@@ -70,21 +70,21 @@
     </div>
     <dl class="scene-process">
       <div><dt>多 Agent 生产</dt><dd>拆分建模、组装、质检、运镜、上传模块，联动 Blender MCP 在侧栏一键生成工程与渲染。</dd></div>
-      <div><dt>零穿模与单测</dt><dd>BVH 碰撞体检（Critical Clips = 0）+ 射线全覆盖求解（min_cov = 1.0），通过 EEVEE 复开与 11 项单元测试。</dd></div>
-      <div><dt>独立美学审查</dt><dd>前置 18 条商业返工标准独立审图，自动打回遮挡、悬空、杂乱反光与过曝初稿直至达标。</dd></div>
+      <div><dt>穿模与运镜校验</dt><dd>集成自动穿模体检与四机位 45 秒轨迹规划，全量场景通过 EEVEE 复开与 96 帧 Cycles 多机位验证。</dd></div>
+      <div><dt>独立美学审查</dt><dd>建立商业美学返工标准前置审图，自动打回遮挡、悬空、杂乱反光与过曝初稿直至达标。</dd></div>
     </dl>
 
     <div class="bc-subblock">
       <div class="bc-subhead">
-        <h3>实机插件界面 &amp; Cycles OptiX 一镜到底运镜</h3>
+        <h3>实机插件界面 &amp; Cycles 一镜到底运镜</h3>
         <span>点击图片可全屏放大检视细节</span>
       </div>
       <div class="bc-hero-pair">
         <figure class="bc-card">
           <a class="image-link" href="media/blendercreator/demo_multicam.gif">
-            <img src="media/blendercreator/demo_multicam.gif" alt="BlenderCreator-Pipeline Cycles OptiX 四机位 45 秒一镜到底实机输出（机械怀表与法拉利 296 GTB）" loading="lazy">
+            <img src="media/blendercreator/demo_multicam.gif" alt="BlenderCreator-Pipeline Cycles 四机位 45 秒一镜到底实机输出（机械怀表与法拉利 296 GTB）" loading="lazy">
           </a>
-          <figcaption><strong>Cycles OptiX 45s 一镜到底运镜实录</strong><span>无头 GPU 批渲 · 射线覆盖 1.0</span></figcaption>
+          <figcaption><strong>Cycles 45s 一镜到底运镜实录</strong><span>GPU 批量渲染 · 四机位轨迹验证</span></figcaption>
         </figure>
         <figure class="bc-card">
           <a class="image-link" href="media/blendercreator/blender_addon_panel.jpg">
@@ -178,7 +178,7 @@
     <div class="bc-subblock" id="flagship-scenes">
       <div class="bc-subhead">
         <h3>六大商业标杆场景 · 三大品类 × 2</h3>
-        <span>全量通过 BVH 零穿模 · 四机位 96 帧 Cycles OptiX 验证</span>
+        <span>全量通过自动穿模校验 · 四机位 96 帧 Cycles 验证</span>
       </div>
       <div class="scene-gallery">
         <figure class="scene-card">
@@ -366,16 +366,16 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
         <p>主导搭建并开源 BlenderCreator-Pipeline（Blender 5.3 原生扩展 v0.1.0，需求驱动多 Agent 生产 + 独立美学审查闭环），熟练运用 Blender MCP、Code-Gen 与 AI Skill 封装。</p>
       </article>
       <article>
-        <h4>空间算法与跨语言工具链</h4>
-        <p>熟练使用 Python（bpy / Unreal Editor Python）、C# 与 Three.js（UEFormat 解析）构建 BVH 零穿模校验、射线覆盖运镜求解、依赖引用追踪与批量装配工具链。</p>
+        <h4>跨语言工具链与运镜规划</h4>
+        <p>熟练使用 Python、C# 与 Three.js（UEFormat 解析）构建自动穿模检测、多机位运镜规划、依赖引用追踪与批量装配工具链。</p>
       </article>
       <article>
-        <h4>测试工程与 Headless 批处理</h4>
-        <p>具备 11 项管线单元测试（中断取消 / Fail-Closed / S3 只读守卫）、Cycles OptiX 无头 GPU 批渲、Deadline 集群调度与 UE5 动捕修复插件 AnimX（10,000+ 条动画）工程经验。</p>
+        <h4>引擎插件与分布式批处理</h4>
+        <p>自研 UE5 动捕修复插件 AnimX（10,000+ 条动画），掌握 Cycles 批渲与基于 Deadline 集群的分布式批量渲染调度与排错。</p>
       </article>
       <article>
         <h4>自动化质检与商业交付</h4>
-        <p>建立 18 条商业美学返工标准，具备 62 项客户端自动化测试、资产清单核对与同机位视觉基准对照经验，拥有商业 AR/VR 游戏落地背景。</p>
+        <p>建立商业美学返工标准，具备 62 项客户端自动化测试、资产清单核对与同机位视觉基准对照经验，拥有商业 AR/VR 游戏落地背景。</p>
       </article>
     </div>
   </div>
@@ -387,14 +387,14 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
         <div class="tl-time">2026 · MIT 开源</div>
         <div class="tl-body">
           <h4>BlenderCreator-Pipeline（GitHub 开源）<span>独立作者 · Blender 5.3 原生扩展 v0.1.0</span></h4>
-          <p>将多 Agent 3D 场景生产与审图架构开源为 Blender 5.3 原生插件，支持侧栏一键执行 BVH 零穿模体检（Critical Clips = 0）、射线全覆盖四机位 45s 运镜（min_cov = 1.0）、独立美学审查（18 条标准 + 4 组跨品类前后对照）及无头 Cycles OptiX 批渲；完成 6 大商业标杆场景、96 帧四机位验证与 11 项全通过单元测试。</p>
+          <p>将多 Agent 3D 场景生产与审图架构个人重构开源为 Blender 5.3 原生插件，支持侧栏一键执行自动穿模体检、四机位 45s 运镜规划、独立美学审查（商业美学返工标准 + 4 组跨品类前后对照）及 Cycles 批渲；完成 6 大商业标杆场景与 96 帧四机位验证。</p>
         </div>
       </li>
       <li>
         <div class="tl-time">2026.06 – 至今</div>
         <div class="tl-body">
           <h4>北京快手科技有限公司 · 可灵 AI 部<span>技术美术 / AI 管线与动作组长（外包）</span></h4>
-          <p>主导搭建 BlenderCreator 多智能体 3D 场景生产管线与独立质检闭环；自研 UE5 动捕修复插件 AnimX 处理 10,000+ 条动画并将资产流程封装为 AI Skill；协助搭建 5 条大规模渲染链路与 Blender Python / Deadline 无头批处理。</p>
+          <p>主导搭建 BlenderCreator 多智能体 3D 场景生产管线与十万级 Blender 重运镜链路；自研 UE5 动捕修复插件 AnimX 处理 10,000+ 条动画并将资产流程封装为 AI Skill；协助搭建多条 UE 百万级渲染链路与 Deadline 分布式批渲。</p>
         </div>
       </li>
       <li>
