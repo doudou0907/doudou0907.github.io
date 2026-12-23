@@ -10,7 +10,7 @@
 <script defer src="site.js?v=reel19"></script>
 <link rel="stylesheet" href="seek.css">
 <script defer src="seek.js"></script>
-<link rel="stylesheet" href="studio.css?v=25"><script defer src="studio.js?v=20"></script></head>
+<link rel="stylesheet" href="studio.css?v=26"><script defer src="studio.js?v=20"></script></head>
 <body id="top">
 <a class="skip" href="#main">跳到内容</a>
 <header><div class="wrap bar"><a class="brand" href="#top">AIGC Tech Art</a><nav aria-label="主导航"><a href="black-myth.html#plugins">ChatuTool</a><a href="#freelance">商业项目</a><a href="#about">关于与经历</a><a href="#works">全部项目</a><a href="https://github.com/doudou0907/BlenderCreator-Pipeline" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
@@ -23,27 +23,9 @@
 <div class="footline"><span>PORTFOLIO &nbsp; / &nbsp; 2026</span><a href="#works">浏览项目</a><span>BLENDER &nbsp; + &nbsp; UE5 &nbsp; + &nbsp; UNITY &nbsp; + &nbsp; AIGC PIPELINE</span></div>
 </section>
 <nav class="project-strip" id="works" aria-label="项目索引"><div class="wrap project-index">
-  <a href="#render">AI管线与渲染</a><a href="#black-myth">ChatuTool工具链</a><a href="#motion">UE动捕与插件</a><a href="#freelance">商业游戏与AR</a><a href="#about">关于与经历</a>
+  <a href="#blender-scenes">多Agent与审图</a><a href="#black-myth">ChatuTool工具链</a><a href="#motion">UE动捕与插件</a><a href="#freelance">商业游戏与AR</a><a href="#about">关于与经历</a>
 </div></nav>
 <section class="wrap works" aria-label="多智能体与渲染管线">
-  <article id="render" aria-labelledby="pipeline-title">
-    <p class="eyebrow">Blender × Unreal Engine / 视频生成数据</p>
-    <h2 id="pipeline-title">三维数据生产与分布式渲染</h2>
-    <p class="pipeline-lead">主导搭建 Blender 多智能体场景生产管线，并协助搭建 Blender 重运镜、UE 轨迹图、文字渲染、人物重运镜与物品编辑五条大规模渲染链路，支持视频生成模型的运动控制、文字呈现与画面编辑。</p>
-    <a class="scene-entry" href="#blender-scenes">查看多智能体如何协同生产 · 52 秒演示 ↓</a>
-    <h3 class="owner-heading">协助搭建</h3>
-    <div class="output-grid">
-      <section><h3>Blender 重运镜</h3><p class="amount"><b>10</b>万条</p><p>批量生成同一场景的不同运镜版本，7 天完成交付，每条视频时长 45 秒。</p><a href="#blender">对比四种运镜方案 ↓</a></section>
-      <section><h3>UE 轨迹图</h3><p class="amount"><b>20</b>万组</p><p>协助搭建轨迹图生成链路，支持用户以图中轨迹控制角色的运动路径。</p></section>
-      <section><h3>UE 文字渲染</h3><p class="amount"><b>100</b>万条</p><p>批量渲染文字数据，提升可灵（Kling）生成视频的文字稳定性。</p></section>
-    </div>
-    <div class="co-output">
-      <h3>其他协助链路</h3>
-      <div><h4>UE 人物重运镜</h4><strong>102 万条</strong><p>批量生成不同镜头运动下的人物视频，提升人物在不同运镜方式下的稳定性。</p></div>
-      <div><h4>UE 物品编辑</h4><strong>10 万条</strong><p>参与 UE 物品编辑数据的批量生产，10 天完成交付。</p></div>
-    </div>
-    <div class="distribution"><h3>分布式渲染</h3><p>团队使用 Deadline 结合无头模式（Headless）将 Blender 和 Unreal Engine 渲染任务按帧段拆分，分发到多台机器并行渲染；我通过 Blender Python 实现批量生成，并协助两端的渲染参数配置、异常定位修复与视频编码码率设置。</p></div>
-  </article>
   <article id="blender-scenes" aria-labelledby="scene-title">
     <p class="eyebrow">BlenderCreator-Pipeline / MIT 开源 · Blender 5.3 原生扩展 v0.1.0</p>
     <h2 id="scene-title">多智能体 3D 批量生成、运镜与独立美学审查管线</h2>
@@ -108,108 +90,23 @@
             <p>打回原因：高反光镜面分散视线、周边配饰过多且主瓶体量精度不足；返工后改用哑光洞石地面与极简三角节奏，主瓶高光干净通透。</p>
           </div>
         </article>
-        <article class="qa-card">
-          <div class="qa-pair">
-            <a class="image-link qa-shot" href="media/blendercreator/qa/cosmetics-before-floating.jpg">
-              <span class="qa-badge qa-fail">✗ 审图打回</span>
-              <img src="media/blendercreator/qa/cosmetics-before-floating.jpg" alt="香氛初稿（打回）：侧方道具浮空穿帮、暗部材质层次缺失" loading="lazy">
-            </a>
-            <a class="image-link qa-shot" href="media/blendercreator/06_noir.jpg">
-              <span class="qa-badge qa-pass">✓ 过审终版</span>
-              <img src="media/blendercreator/06_noir.jpg" alt="黑金云石香氛终版（过审）：严格物理接地、黑曜石与雪花石膏冷暖轮廓光" loading="lazy">
-            </a>
-          </div>
-          <div class="qa-meta">
-            <h4>02 · 配饰浮空穿帮 &amp; 材质失衡打回</h4>
-            <p>打回原因：配饰悬空破坏物理真实感、暗色调缺乏明暗边界；返工后强制几何接地，并以黑曜石/雪花石膏硬朗轮廓光重塑高级质感。</p>
-          </div>
-        </article>
-        <article class="qa-card">
-          <div class="qa-pair">
-            <a class="image-link qa-shot" href="media/blendercreator/qa/cosmetics-before-splash.jpg">
-              <span class="qa-badge qa-fail">✗ 审图打回</span>
-              <img src="media/blendercreator/qa/cosmetics-before-splash.jpg" alt="美妆飞溅初稿（打回）：风格单调同质化、缺乏背景纵深与视觉重心" loading="lazy">
-            </a>
-            <a class="image-link qa-shot" href="media/blendercreator/03_showcase_luxury_cosmetics.jpg">
-              <span class="qa-badge qa-pass">✓ 过审终版</span>
-              <img src="media/blendercreator/03_showcase_luxury_cosmetics.jpg" alt="地中海赤陶美妆终版（过审）：赤陶拱门纵深、翡翠面霜罐与琥珀滴液呼吸留白" loading="lazy">
-            </a>
-          </div>
-          <div class="qa-meta">
-            <h4>03 · 构图单调同质化 &amp; 缺少纵深打回</h4>
-            <p>打回原因：画面扁平且缺少品牌视觉记忆点；返工后重构地中海赤陶拱门建筑景深，搭配翡翠罐与拉丝金美容勺建立清晰视觉焦点。</p>
-          </div>
-        </article>
-        <article class="qa-card">
-          <div class="qa-pair">
-            <a class="image-link qa-shot" href="media/blendercreator/qa/tailor-before-glare.jpg">
-              <span class="qa-badge qa-fail">✗ 审图打回</span>
-              <img src="media/blendercreator/qa/tailor-before-glare.jpg" alt="古董裁缝工坊初稿（打回）：桌面大面积反光过曝、暗部死黑缺乏电影氛围" loading="lazy">
-            </a>
-            <a class="image-link qa-shot" href="media/blendercreator/05_tailor.jpg">
-              <span class="qa-badge qa-pass">✓ 过审终版</span>
-              <img src="media/blendercreator/05_tailor.jpg" alt="古董裁缝工坊终版（过审）：维米尔侧窗柔光与煤油灯暖调补光，完整保留 51.5 万面漆面剥落细节" loading="lazy">
-            </a>
-          </div>
-          <div class="qa-meta">
-            <h4>04 · 古董工坊强反光过曝 &amp; 电影布光重构</h4>
-            <p>打回原因：高光直接冲白实木台面并掩盖铸铁剥漆纹理；返工后经过 4 版电影灯光方案对比，锁定维米尔侧窗柔光 + 煤油灯暖调平衡。</p>
-          </div>
-        </article>
-      </div>
+  <article id="render" aria-labelledby="pipeline-title">
+    <p class="eyebrow">Blender × Unreal Engine / 视频生成数据</p>
+    <h2 id="pipeline-title">三维数据生产与分布式渲染</h2>
+    <p class="pipeline-lead">主导搭建 Blender 多智能体场景生产管线，并协助搭建 Blender 重运镜、UE 轨迹图、文字渲染、人物重运镜与物品编辑五条大规模渲染链路，支持视频生成模型的运动控制、文字呈现与画面编辑。</p>
+    <a class="scene-entry" href="#blender-scenes">回看开源 BlenderCreator-Pipeline 多智能体与审图闭环 ↑</a>
+    <h3 class="owner-heading">协助搭建</h3>
+    <div class="output-grid">
+      <section><h3>Blender 重运镜</h3><p class="amount"><b>10</b>万条</p><p>批量生成同一场景的不同运镜版本，7 天完成交付，每条视频时长 45 秒。</p><a href="#blender">对比四种运镜方案 ↓</a></section>
+      <section><h3>UE 轨迹图</h3><p class="amount"><b>20</b>万组</p><p>协助搭建轨迹图生成链路，支持用户以图中轨迹控制角色的运动路径。</p></section>
+      <section><h3>UE 文字渲染</h3><p class="amount"><b>100</b>万条</p><p>批量渲染文字数据，提升可灵（Kling）生成视频的文字稳定性。</p></section>
     </div>
-
-    <div class="bc-subblock" id="flagship-scenes">
-      <div class="bc-subhead">
-        <h3>六大商业标杆场景 · 三大品类 × 2</h3>
-        <span>全量通过 BVH 零穿模 · 四机位 96 帧 Cycles OptiX 验证</span>
-      </div>
-      <div class="scene-gallery">
-        <figure class="scene-card">
-          <a class="image-link" href="media/blendercreator/02_showcase_horology_workbench.jpg">
-            <img src="media/blendercreator/02_showcase_horology_workbench.jpg" alt="精密机械 01 · 瑞士陀飞轮怀表与制表台（微距齿轮精度、零穿模、4 机位 16 帧 Cycles）" loading="lazy">
-          </a>
-          <figcaption><span class="scene-tag">精密机械</span><strong>陀飞轮怀表 · 制表工坊</strong><small>微距金属拉丝与表盘刻度清晰无眩光</small></figcaption>
-        </figure>
-        <figure class="scene-card">
-          <a class="image-link" href="media/blendercreator/05_tailor.jpg">
-            <img src="media/blendercreator/05_tailor.jpg" alt="精密机械 02 · 51.5 万面摄影测量古董裁缝工坊（维米尔侧窗布光、4 机位 16 帧 Cycles）" loading="lazy">
-          </a>
-          <figcaption><span class="scene-tag">精密机械</span><strong>古董裁缝工坊 · 51.5 万面</strong><small>实扫剥漆铸铁纹理与维米尔电影布光</small></figcaption>
-        </figure>
-        <figure class="scene-card">
-          <a class="image-link" href="media/blendercreator/03_showcase_luxury_cosmetics.jpg">
-            <img src="media/blendercreator/03_showcase_luxury_cosmetics.jpg" alt="高端美妆 01 · 地中海赤陶拱门高奢精华瓶（哑光洞石、三轮审图迭代终版）" loading="lazy">
-          </a>
-          <figcaption><span class="scene-tag">高端美妆</span><strong>地中海赤陶 · 水晶精华瓶</strong><small>三轮审图精修 · 零杂光高奢电商质感</small></figcaption>
-        </figure>
-        <figure class="scene-card">
-          <a class="image-link" href="media/blendercreator/06_noir.jpg">
-            <img src="media/blendercreator/06_noir.jpg" alt="高端美妆 02 · Noir Ambre 黑曜石与雪花石膏香氛（暗调冷暖雕塑光）" loading="lazy">
-          </a>
-          <figcaption><span class="scene-tag">高端美妆</span><strong>Noir Ambre · 黑金云石香氛</strong><small>黑曜石切面与冷暖雕塑轮廓高光</small></figcaption>
-        </figure>
-        <figure class="scene-card">
-          <a class="image-link" href="media/blendercreator/04_showcase_hypercar_showroom.jpg">
-            <img src="media/blendercreator/04_showcase_hypercar_showroom.jpg" alt="汽车赛事 01 · 338 万顶点法拉利 296 GTB 博物馆展厅（好莱坞冷暖撞色 Teal & Amber、四轮物理接地）" loading="lazy">
-          </a>
-          <figcaption><span class="scene-tag">汽车赛事</span><strong>法拉利 296 GTB · 338 万顶点</strong><small>Teal &amp; Amber 电影棚拍 · 四轮精准接地</small></figcaption>
-        </figure>
-        <figure class="scene-card">
-          <a class="image-link" href="media/blendercreator/07_gt3.jpg">
-            <img src="media/blendercreator/07_gt3.jpg" alt="汽车赛事 02 · 207 万顶点奔驰 AMG GT3 Evo 雨夜 P 房（银箭午夜蓝碳纤维漆面与湿润地面倒影）" loading="lazy">
-          </a>
-          <figcaption><span class="scene-tag">汽车赛事</span><strong>奔驰 AMG GT3 Evo · 207 万顶点</strong><small>雨夜 P 房积水倒影与碳纤维机盖纹路</small></figcaption>
-        </figure>
-      </div>
+    <div class="co-output">
+      <h3>其他协助链路</h3>
+      <div><h4>UE 人物重运镜</h4><strong>102 万条</strong><p>批量生成不同镜头运动下的人物视频，提升人物在不同运镜方式下的稳定性。</p></div>
+      <div><h4>UE 物品编辑</h4><strong>10 万条</strong><p>参与 UE 物品编辑数据的批量生产，10 天完成交付。</p></div>
     </div>
-
-    <figure>
-      <video controls playsinline preload="none" poster="media/blender-scenes.webp" src="media/blender-scenes.mp4" aria-label="BlenderCreator 场景批量生成演示"></video>
-      <figcaption><span>生产端批量生成实机演示 · 00:52</span>
-        <div aria-label="视频章节" role="group"><button data-time="2">00:02 多机位渲染</button><button data-time="25">00:25 场景变化</button><button data-time="35">00:35 批量任务</button></div>
-      </figcaption>
-    </figure>
+    <div class="distribution"><h3>分布式渲染</h3><p>团队使用 Deadline 结合无头模式（Headless）将 Blender 和 Unreal Engine 渲染任务按帧段拆分，分发到多台机器并行渲染；我通过 Blender Python 实现批量生成，并协助两端的渲染参数配置、异常定位修复与视频编码码率设置。</p></div>
   </article>
   <article id="blender" class="feature">
 <div><p class="eyebrow">Blender / 镜头设计</p><h2>同一场景，四种运镜</h2>

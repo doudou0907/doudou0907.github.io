@@ -120,7 +120,7 @@ header nav{font-size:13px}
 .motion-videos .motion-note{color:#b6b8ba;font-size:14px;line-height:1.6;margin-top:6px;max-width:none}
 @media(max-width:860px){.motion-videos{grid-template-columns:1fr;gap:28px}}
 @media(max-width:720px){#motion-title{font-size:clamp(24px,6.7vw,36px);text-wrap:balance}}
-.project-index{grid-template-columns:repeat(5,1fr)}
+.project-index{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 @media(max-width:640px){.project-index{display:flex;overflow-x:auto;gap:18px;white-space:nowrap;justify-content:flex-start;scrollbar-width:none}.project-index::-webkit-scrollbar{display:none}.project-index a{flex:0 0 auto;padding:14px 2px}}
 .resume-section{border-top:1px solid var(--line);padding-block:clamp(56px,7vw,110px)}
 .resume-head{display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
@@ -157,6 +157,9 @@ header nav{font-size:13px}
 .resume-awards strong{color:var(--red);white-space:nowrap}
 @media(max-width:860px){.resume-head,.resume-skills,.resume-edu-awards{grid-template-columns:1fr}.resume-timeline li{grid-template-columns:1fr;gap:6px}}
 
+#blender-scenes:first-child{border-top:0}
+#render,#motion{border-top:1px solid var(--line)}
+#render:first-child,#motion:first-child{border-top:0}
 #black-myth{margin-block:clamp(42px,5vw,76px)}
 #freelance{border-top:1px solid var(--line)}
 
