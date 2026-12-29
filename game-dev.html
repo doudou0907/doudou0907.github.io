@@ -10,7 +10,7 @@
 <script defer src="site.js?v=reel19"></script>
 <link rel="stylesheet" href="seek.css">
 <script defer src="seek.js"></script>
-<link rel="stylesheet" href="studio.css?v=28"><script defer src="studio.js?v=21"></script>
+<link rel="stylesheet" href="studio.css?v=29"><script defer src="studio.js?v=21"></script>
 <link rel="stylesheet" href="link-game.css?v=1">
 <script defer src="link-game.js?v=1"></script></head>
 <body id="top">
@@ -194,8 +194,30 @@
 
     <div class="bc-subblock" id="aesthetic-qa">
       <div class="bc-subhead">
-        <h3>独立美学审查闭环 · 打回初稿 vs 过审终版</h3>
-        <span>4 组跨品类直观前后对照 · 点击单图可放大检视</span>
+        <h3>AI 3D 评测标准与美学审查闭环 · 打回初稿 vs 过审终版</h3>
+        <span>将主观视觉缺陷转化为量化指标与可执行 Bad Case 归因 · 4 组跨品类黄金对照</span>
+      </div>
+      <div class="eval-funnel" aria-label="AI 3D 四层评测闭环">
+        <article class="eval-step">
+          <span class="eval-num">01 · ENGINE READINESS</span>
+          <h4>引擎可用率硬体检</h4>
+          <p>脚本自动拦截穿模、悬空、非流形破面、轴心/比例尺异常与 PBR 色彩空间错位，守住免修进引擎底线。</p>
+        </article>
+        <article class="eval-step">
+          <span class="eval-num">02 · DELIGHTING &amp; MULTI-VIEW</span>
+          <h4>换光与多视角巡检</h4>
+          <p>多方向 HDRI 换光转盘 + Unlit 检视专抓 Albedo 光照未解耦（烤死高光/死阴影），360° 视角拦死背面多头错乱。</p>
+        </article>
+        <article class="eval-step">
+          <span class="eval-num">03 · QUANTITATIVE QA GATE</span>
+          <h4>量化美学双门禁</h4>
+          <p>硬伤一票否决 + 构图/灯光/材质/搭配/运镜/色彩六维加权 + 8.1–8.6 临界复核 + 连退 3 次熔断转人工。</p>
+        </article>
+        <article class="eval-step">
+          <span class="eval-num">04 · BAD CASE ATTRIBUTION</span>
+          <h4>Bad Case 归因闭环</h4>
+          <p>结构化标记缺陷类别（几何破损 / 部件缺失 / 光照粘死 / 风格漂移），按品类汇总反哺数据生产与模型迭代。</p>
+        </article>
       </div>
       <div class="qa-grid">
         <div class="qa-card">
@@ -211,6 +233,7 @@
           </div>
           <div class="qa-meta">
             <h4>01 · 高端美妆：前景遮挡 &amp; 画面过曝打回</h4>
+            <div class="qa-tags"><span>归因：前景遮挡</span><span>高光过曝</span><span>景深缺失</span></div>
             <p class="qa-row qa-row-fail"><span>打回内容</span>前景水波横切遮挡主瓶 LOGO、白底过曝无空间景深、水滴杂乱拉低高奢质感。</p>
             <p class="qa-row qa-row-pass"><span>过审改进</span>重构地中海赤陶拱门景深与哑光洞石零反光地面，建立翡翠罐 → 水晶精华瓶 → 美容勺高低三角节奏。</p>
           </div>
@@ -229,6 +252,7 @@
           </div>
           <div class="qa-meta">
             <h4>02 · 暗调香氛：悬空失重 &amp; 空间死黑打回</h4>
+            <div class="qa-tags"><span>归因：物理悬空</span><span>轮廓欠曝</span><span>重力失真</span></div>
             <p class="qa-row qa-row-fail"><span>打回内容</span>瓶身与瓶盖悬空缺乏物理重力依据、液柱衔接突兀、纯黑背景死黑无质感边界。</p>
             <p class="qa-row qa-row-pass"><span>过审改进</span>强制全资产物理接触接地（零浮空），搭建黑曜石/雪花石膏展台并以冷暖雕塑轮廓光勾勒瓶身切面。</p>
           </div>
@@ -247,6 +271,7 @@
           </div>
           <div class="qa-meta">
             <h4>03 · 汽车大片：车轮悬空 &amp; 漆面斑马纹反光打回</h4>
+            <div class="qa-tags"><span>归因：接地失真</span><span>异常反光</span><span>材质杂光</span></div>
             <p class="qa-row qa-row-fail"><span>打回内容</span>细密灯管在红色金属漆上产生杂乱斑马纹反光、后轮明显悬空离地、背景单调空洞。</p>
             <p class="qa-row qa-row-pass"><span>过审改进</span>四轮物理接地校准（-0.001m 零悬空），重构双层博物馆展厅与冷暖撞色柔光天幕，顺滑勾勒金属漆与碳纤维车身线条。</p>
           </div>
@@ -265,6 +290,7 @@
           </div>
           <div class="qa-meta">
             <h4>04 · 精密机械：台面泛白过曝 &amp; 电影布光重构</h4>
+            <div class="qa-tags"><span>归因：布光过曝</span><span>肌理丢失</span><span>氛围失衡</span></div>
             <p class="qa-row qa-row-fail"><span>打回内容</span>顶侧硬光冲白实木台面产生大面积眩光、铸铁剥漆纹理层次丢失、画面偏平无叙事氛围。</p>
             <p class="qa-row qa-row-pass"><span>过审改进</span>经 4 版电影布光对照锁定侧窗柔光 + 煤油灯暖调平衡，压制台面眩光并完整保留铸铁与旧木肌理。</p>
           </div>
@@ -414,8 +440,8 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
         <p>熟练使用 C#、Python 与 Three.js 开发编辑器插件、自动穿模检测与多机位运镜工具；具备 62 项客户端自动化测试与 Deadline 分布式批量渲染经验。</p>
       </article>
       <article>
-        <h4>游戏动画与实时渲染</h4>
-        <p>熟悉 UE5 视频动捕后处理与穿模修复插件开发（AnimX）、Groom 毛发与 Shader 表现，能高效协同程序、美术与策划推动游戏版本迭代。</p>
+        <h4>图形动画与 AI 3D 评测</h4>
+        <p>熟悉 UE5 视频动捕物理合理性修复（AnimX）、Groom 毛发与 Shader 表现，具备 AI 3D 引擎可用率硬体检、多光照 PBR 解耦与多视角量化美学评测及 Bad Case 归因落地经验。</p>
       </article>
     </div>
   </div>
