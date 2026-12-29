@@ -1,0 +1,82 @@
+/* The game case follows the INMO projects on the portfolio and role pages. */
+#link-game {
+  border-block: 1px solid var(--line);
+  padding-block: clamp(32px, 4vw, 66px);
+}
+#link-game .lg-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#link-game .eyebrow { margin-bottom: 12px }
+#link-game-title { font-size: clamp(32px, 4vw, 62px) }
+#link-game .lg-meta { color: #b8bdc1; font-size: 14px }
+#link-game .lg-story { max-width: 60em; margin: 18px 0 clamp(22px, 2.3vw, 32px); color: #d3d5d6 }
+.lg-films {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+}
+.lg-screen { position: relative; background: #060708; border-radius: 10px; overflow: hidden }
+.lg-screen video { aspect-ratio: 16 / 9; object-fit: contain; width: 100% }
+.lg-start:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: linear-gradient(180deg, #0001, #0002);
+}
+.lg-start span {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 5vw, 72px);
+  aspect-ratio: 1;
+  background: #101215e8;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px #0006;
+}
+.lg-start span::after {
+  content: "";
+  width: 33%;
+  height: 40%;
+  margin-left: 7%;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.lg-start:is(:hover, :focus-visible) span { background: var(--red); border-color: var(--red) }
+.lg-start:is(:hover, :focus-visible) span::after { background: #101214 }
+.lg-start:focus-visible { outline: 3px solid var(--red); outline-offset: -4px }
+.lg-films figcaption { display: flex; gap: 12px; align-items: center; margin-top: 12px }
+.lg-films strong { color: var(--ink); font-size: 19px; font-weight: 700 }
+.lg-films time, .lg-chapters span { font: 600 14px/1.5 monospace; color: var(--red) }
+.lg-films figcaption a { margin-left: auto; font-size: 13px; padding: 5px 0 }
+.lg-films figcaption a:hover { color: var(--ink); text-decoration: underline }
+.lg-films figure > p { font-size: 15px; color: #bec2c5; margin-top: 6px }
+.lg-chapters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 2px }
+.lg-chapters button { font-size: 14px; line-height: 1.45; padding: 8px 0; color: #d7d9db }
+.lg-chapters span { font-size: 13px; margin-right: 5px }
+.lg-chapters button:is(:hover, :focus-visible, [aria-current]) { color: var(--red); text-decoration: underline; text-underline-offset: 5px }
+#link-game .lg-credit { max-width: none; font-size: 13px; color: #999fa6; margin-top: 20px }
+@media (max-width: 880px) {
+  .lg-films { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .lg-films figure { display: flex; flex-direction: column }
+  .lg-films figcaption { order: -1; margin: 0 0 8px }
+  .lg-films figure > p { font-size: 14px }
+  #link-game .lg-story { font-size: 15px; line-height: 1.7; margin: 12px 0 16px }
+  #link-game .lg-meta { font-size: 13px }
+  #link-game .lg-head { gap: 8px }
+}
+@media (max-width: 1040px) {
+  .project-index { display: flex; overflow-x: auto; gap: 18px; white-space: nowrap; justify-content: flex-start; scrollbar-width: none }
+  .project-index a { flex-shrink: 0 }
+}
+@media (max-width: 560px) {
+  .lg-chapters:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px }
+  .lg-chapters button { text-align: left; min-height: 44px }
+  #link-game .lg-story br { display: none }
+  .lg-films strong { font-size: 17px }
+}

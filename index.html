@@ -10,7 +10,9 @@
 <script defer src="site.js?v=reel19"></script>
 <link rel="stylesheet" href="seek.css">
 <script defer src="seek.js"></script>
-<link rel="stylesheet" href="studio.css?v=28"><script defer src="studio.js?v=20"></script></head>
+<link rel="stylesheet" href="studio.css?v=28"><script defer src="studio.js?v=21"></script>
+<link rel="stylesheet" href="link-game.css?v=1">
+<script defer src="link-game.js?v=1"></script></head>
 <body id="top">
 <a class="skip" href="#main">跳到内容</a>
 <header><div class="wrap bar"><a class="brand" href="#top">Technical Art</a><nav aria-label="主导航"><a href="black-myth.html#plugins">ChatuTool</a><a href="#freelance">商业合作</a><a href="#about">关于与经历</a><a href="#works">全部项目</a><a href="https://github.com/doudou0907/BlenderCreator-Pipeline" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
@@ -23,7 +25,7 @@
 <div class="footline"><span>PORTFOLIO &nbsp; / &nbsp; 2026</span><a href="#works">浏览项目</a><span>BLENDER &nbsp; + &nbsp; UE &nbsp; + &nbsp; UNITY</span></div>
 </section>
 <nav class="project-strip" id="works" aria-label="项目索引"><div class="wrap project-index">
-  <a href="#render">三维数据与开源插件</a><a href="#motion">动捕与修复</a><a href="#black-myth">ChatuTool</a><a href="#freelance">商业项目</a><a href="#about">关于与经历</a>
+  <a href="#render">三维数据与开源插件</a><a href="#motion">动捕与修复</a><a href="#black-myth">ChatuTool</a><a href="#freelance">商业项目</a><a href="#link-game">万物皆可连接</a><a href="#about">关于与经历</a>
 </div></nav>
 <section class="wrap works" aria-label="技术项目">
   <article id="render" aria-labelledby="pipeline-title">
@@ -333,6 +335,44 @@ root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 5
       </a>
     </article>
   </div>
+</section>
+<section class="wrap" id="link-game" aria-labelledby="link-game-title">
+  <div class="lg-head">
+    <div>
+      <p class="eyebrow">AI 辅助游戏开发 / 个人项目</p>
+      <h2 id="link-game-title">万物皆可连接</h2>
+    </div>
+    <p class="lg-meta">Three.js · WebGL · 抖音小游戏预览版</p>
+  </div>
+  <p class="lg-story">把出租车连到机械巨蟹身上，拖着首领跑。把直升机连到屋顶，整片屋顶就能被拔起来。<br>我负责玩法设计、试玩与验收，借助 Codex 将二维连线原型做成了可在手机上操作的 3D 物理游戏。</p>
+  <div class="lg-films">
+    <figure id="link-game-reel">
+      <div class="lg-screen">
+        <video controls playsinline preload="none" poster="media/link-game-reel.webp" aria-label="万物皆可连接精彩开场，45 秒">
+          <source src="media/link-game-reel.mp4" type="video/mp4">
+        </video>
+        <button hidden class="lg-start" type="button" aria-label="播放精彩开场，45 秒"><span aria-hidden="true"></span></button>
+      </div>
+      <figcaption><strong>精彩开场</strong><time datetime="PT45S">00:45</time><a href="media/link-game-reel.mp4" target="_blank" rel="noopener" aria-label="单独打开精彩开场视频">单独打开 ↗</a></figcaption>
+      <p>飞车破甲、场景拆解与七王合体技反弹。</p>
+    </figure>
+    <figure id="link-game-full">
+      <div class="lg-screen">
+        <video controls playsinline preload="none" poster="media/link-game-full.webp" aria-label="万物皆可连接完整演示，4 分 28 秒">
+          <source src="media/link-game-full.mp4" type="video/mp4">
+        </video>
+        <button hidden class="lg-start" type="button" aria-label="播放完整演示，4 分 28 秒"><span aria-hidden="true"></span></button>
+      </div>
+      <figcaption><strong>完整演示</strong><time datetime="PT4M28S">04:28</time><a href="media/link-game-full.mp4" target="_blank" rel="noopener" aria-label="单独打开完整演示视频">单独打开 ↗</a></figcaption>
+      <div class="lg-chapters" role="group" aria-label="跳转到完整演示章节" hidden>
+        <button type="button" data-at="9"><span>00:09</span>自由连接</button>
+        <button type="button" data-at="67"><span>01:07</span>三层破甲</button>
+        <button type="button" data-at="145"><span>02:25</span>无尽生存</button>
+        <button type="button" data-at="236"><span>03:56</span>七王试炼</button>
+      </div>
+    </figure>
+  </div>
+  <p class="lg-credit">演示取自横屏网页试玩版，按游戏触控接口回放操作，部分碰撞镜头慢放。</p>
 </section>
 <section class="wrap resume-section" id="about" aria-labelledby="about-title">
   <div class="resume-head">

@@ -26,6 +26,7 @@ const clips=[
  ['clip-09','开场 CG',9],['inmo-arpop-public-1','ARPop','inmo-arpop','inmo.html#arpop'],[53,'赤尻马猴',8],[32,'山门',0,'black-myth.html#images'],
  ['inmo-hero-launch','长征五号 · 发射','inmo-long-march-5','inmo.html#rocket-video'],[35,'赤髯龙',4],['reframe/13-14','Blender 重运镜',0,'#blender'],[48,'林地氛围',7]
 ];
+if (document.getElementById('link-game')) clips.push(['link-game-reel','万物皆可连接 · 游戏演示',0,'#link-game']);
 const frames=clips.map(([pic,title,video,href])=>{
  const a=document.createElement('a'),clip='clip-0'+video;
  a.className='frame';a.href=href||'black-myth.html#'+clip;a.title=title;a.setAttribute('aria-label',title);
