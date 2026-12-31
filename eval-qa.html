@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f11">
+<meta name="description" content="虞家铭 AI 3D 模型评测与技术美术作品集：涵盖阶梯式四层评测体系、S/A/B/C 分级 Rubric、可灵 Omni/白模/轨迹图与物品编辑评测实绩、4 组 Golden Set 审图对照库、BlenderCreator 自动质检插件及跨引擎 3D 资产核验。">
+<title>虞家铭 · AI 3D 评测专家 / 技术美术作品集</title>
+<link rel="stylesheet" href="portfolio.css?v=13">
+<script defer src="site.js?v=reel19"></script>
+<link rel="stylesheet" href="seek.css">
+<script defer src="seek.js"></script>
+<link rel="stylesheet" href="studio.css?v=29">
+<script defer src="studio.js?v=21"></script>
+<style>
+.eval-section{border-top:1px solid var(--line);padding:clamp(46px,6vw,92px) 0}
+.eval-lead{max-width:56em;color:#c7cacd;line-height:1.72;margin-top:14px}
+.eval-lead strong{color:var(--ink)}
+.eval-rubric-wrap{margin-top:28px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#121518}
+.eval-rubric{width:100%;border-collapse:collapse;min-width:720px;font-size:13.8px;line-height:1.6}
+.eval-rubric th{background:#191e23;color:#f4f2ec;font-weight:700;text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.eval-rubric td{padding:13px 16px;border-top:1px solid #26292d;color:#cfd3d7;vertical-align:top}
+.eval-rubric tr:hover td{background:#171b1f}
+.grade-pill{display:inline-block;padding:2px 10px;border-radius:999px;font:700 12px/1.6 monospace;letter-spacing:.04em}
+.grade-s{background:#1f3d2e;color:#7ef0b2;border:1px solid #2f6b4c}
+.grade-a{background:#1c3140;color:#82ccff;border:1px solid #2f5b78}
+.grade-b{background:#3f3119;color:#ffd073;border:1px solid #755825}
+.grade-c{background:#421f22;color:#ff8f8f;border:1px solid #7c3037}
+
+.kling-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.kling-card{background:#121518;border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.kling-card.wide{grid-column:1/-1;background:linear-gradient(135deg,#15191e 0%,#121518 100%);border-color:#444a52}
+.kling-tag{font:600 11.5px/1.3 monospace;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.kling-card h3{margin:0;font-size:18px;line-height:1.38;color:var(--ink)}
+.kling-card p{margin:0;color:#c5c9cd;font-size:14px;line-height:1.68}
+.kling-card strong{color:#f5f3ee}
+.kling-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kling-pills span{font-size:12px;color:#d8dce0;background:#1c2126;border:1px solid #30363d;padding:3px 9px;border-radius:999px}
+
+.qa-score-strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;font:600 12px/1.4 monospace}
+.qa-score-fail{color:#ff9482;background:#3a1d19;border:1px solid #6b312a;padding:2px 8px;border-radius:6px}
+.qa-score-pass{color:#86efac;background:#193524;border:1px solid #2b6141;padding:2px 8px;border-radius:6px}
+
+.inmo-eval-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:24px;align-items:start}
+.inmo-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inmo-shots figure{margin:0;background:#121518;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.inmo-shots img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.inmo-shots figcaption{padding:9px 12px;font-size:12.5px;color:#c2c6ca}
+.inmo-diag{background:#121518;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.inmo-diag h3{margin:0 0 12px;font-size:18px;color:var(--ink)}
+.inmo-diag dl{margin:0}
+.inmo-diag dt{color:var(--red);font-weight:700;font-size:13.5px;margin-top:12px}
+.inmo-diag dt:first-child{margin-top:0}
+.inmo-diag dd{margin:4px 0 0;color:#c9cdd1;font-size:13.8px;line-height:1.65}
+
+.pdf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.resume-pdf-btn.secondary{background:#1b2026;color:#f4f2ec;border:1px solid #3c434b}
+.resume-pdf-btn.secondary:hover{border-color:var(--red);color:var(--red)}
+
+@media(max-width:860px){
+  .kling-grid,.inmo-eval-grid{grid-template-columns:1fr}
+  .kling-card.wide{grid-column:auto}
+}
+@media(max-width:560px){
+  .inmo-shots{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到内容</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">AI 3D Eval &amp; TA</a>
+    <nav aria-label="主导航">
+      <a href="#methodology">评测方法论</a>
+      <a href="#kling-eval">可灵评测实绩</a>
+      <a href="#aesthetic-qa">审图对照库</a>
+      <a href="#blender-scenes">质检插件</a>
+      <a href="#industrial-qa">工业落地核验</a>
+      <a href="#about">简历下载</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="stage" aria-labelledby="cover-title">
+  <div class="orbit" role="group" aria-label="项目画廊"></div>
+  <div class="intro">
+    <div class="label">YU JIAMING · AI 3D MODEL EVALUATION &amp; TECHNICAL ART</div>
+    <h1 id="cover-title">AI 3D 评测与质检</h1>
+    <p>阶梯式评测体系 · 白模/PBR 验收标准 · VLM-as-a-Judge 门禁 · 跨引擎 TA 管线</p>
+  </div>
+  <div class="footline">
+    <span>EVALUATION PORTFOLIO &nbsp; / &nbsp; 2026</span>
+    <a href="#methodology">查看评测体系与实证</a>
+    <span>BENCHMARK &nbsp; + &nbsp; RUBRIC &nbsp; + &nbsp; GOLDEN SET &nbsp; + &nbsp; BLENDER / UE5 / UNITY</span>
+  </div>
+</section>
+
+<nav class="project-strip" id="works" aria-label="板块索引">
+  <div class="wrap project-index">
+    <a href="#methodology">四层评测框架与分级 Rubric</a>
+    <a href="#kling-eval">可灵 5 大评测实绩</a>
+    <a href="#aesthetic-qa">4 组 Golden Set 审图对照</a>
+    <a href="#blender-scenes">开源质检插件与 6 大标杆</a>
+    <a href="#motion">AnimX 万级动捕质检</a>
+    <a href="#industrial-qa">Tripo 实测与跨引擎核验</a>
+    <a href="#about">下载简历与 PDF 作品集</a>
+  </div>
+</nav>
+
+<!-- SECTION 1: METHODOLOGY & RUBRIC -->
+<section class="wrap eval-section" id="methodology" aria-labelledby="method-title">
+  <p class="eyebrow">Evaluation Framework / 方法论总览</p>
+  <h2 id="method-title">阶梯式四层 AI 3D 评测漏斗与分级 Rubric</h2>
+  <p class="eval-lead">
+    面向 <strong>Text/Image-to-3D 与多模态生成模型</strong>高频迭代场景，核心痛点在于“纯人工评测吞吐低、主观审美易漂移、反馈难以指导算法修改”。我将一线 3D 工业生产验收标准拆解为 <strong>「L1 规则硬筛 → L2 几何白模审核 → L3 PBR 材质解耦与多视角巡检 → L4 VLM-as-a-Judge 门禁与专家复核」</strong>四层闭环，实现主观缺陷向可复测指标与结构化 Failure Modes 归因的转化。
+  </p>
+
+  <div class="eval-funnel" aria-label="AI 3D 四层评测漏斗">
+    <article class="eval-step">
+      <span class="eval-num">L1 · SMOKE TEST</span>
+      <h4>工程硬体检（脚本自动拦截）</h4>
+      <p>通过 Blender/UE 插件前置拦截穿模、悬空、非流形破面、轴心/比例异常、贴图缺失与镜头遮挡，不浪费高成本人工复核。</p>
+    </article>
+    <article class="eval-step">
+      <span class="eval-num">L2 · GEOMETRY &amp; CLAY</span>
+      <h4>几何白模与多精度拓扑审核</h4>
+      <p>剥离贴图干扰，独立审核白模造型剪影、比例结构、高/中/低三档面数布线合理性及视频-白模逐帧时空对齐精度。</p>
+    </article>
+    <article class="eval-step">
+      <span class="eval-num">L3 · DELIGHTING &amp; MULTI-VIEW</span>
+      <h4>PBR 换光解耦与 360° 巡检</h4>
+      <p>多方向 HDRI 换光转盘 + Unlit 视图专抓 Albedo 烤死高光/死阴影，多视角巡检拦截背面多头错乱（Janus）与结构部件缺失。</p>
+    </article>
+    <article class="eval-step">
+      <span class="eval-num">L4 · VLM-AS-A-JUDGE &amp; CALIBRATION</span>
+      <h4>六维 Rubric 与口径校准闭环</h4>
+      <p>六维加权打分 + 硬伤一票否决 + 8.1–8.6 临界区间人工复核 + 试评校准与抽检，沉淀 Golden Set 对照库反哺算法与产品。</p>
+    </article>
+  </div>
+
+  <div class="eval-rubric-wrap" aria-label="AI 3D 生成资产 S/A/B/C 分级验收 Rubric">
+    <table class="eval-rubric">
+      <thead>
+        <tr>
+          <th>分级判定</th>
+          <th>几何白模与拓扑结构</th>
+          <th>UV 与 PBR 材质解耦</th>
+          <th>多视角一致性与工业可用性</th>
+          <th>闭环处理动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="grade-pill grade-s">S 级 · 标杆入库</span></td>
+          <td>剪影精准、结构完整、布线均匀流畅，无穿模/非流形/碎面，支持高/中/低 LOD 切换</td>
+          <td>UV 排布紧凑无明显拉伸；Albedo 干净无烤死阴影/高光，法线/粗糙度/金属度通道响应准确</td>
+          <td>360° 零结构错乱，换光表现自然，零修或极微调即可直入游戏/AR/渲染引擎</td>
+          <td>收入 <strong>Golden Set 正样例库</strong>，作为模型基准与对外展示素材</td>
+        </tr>
+        <tr>
+          <td><span class="grade-pill grade-a">A 级 · 合格可用</span></td>
+          <td>主体结构与比例准确，局部非视觉焦点存在轻微布线冗余，无明显穿模或悬空</td>
+          <td>PBR 材质基本解耦，细微区域有轻微贴图接缝或接边瑕疵，整体观感达商业可用线</td>
+          <td>多视角一致，轻度修模/烘焙后可满足游戏道具、背景资产或宣传渲染需求</td>
+          <td>直接通过入库，记录非阻断优化点供下轮迭代参考</td>
+        </tr>
+        <tr>
+          <td><span class="grade-pill grade-b">B 级 · 临界复核</span></td>
+          <td>主体轮廓可辨但精密部件缺失/粘连，或 8.1–8.6 临界区存在局部接地偏差/轻度穿插</td>
+          <td>Albedo 局部残留环境光影，或金属/玻璃等高反光材质出现杂乱噪点与过曝</td>
+          <td>单视角尚可但多视角细节衰减，需人工介入修模或重绘贴图方能落地</td>
+          <td>进入<strong>临界人工复核队列</strong>；标注归因标签并退回重做/精修</td>
+        </tr>
+        <tr>
+          <td><span class="grade-pill grade-c">C 级 · Hard Fail</span></td>
+          <td>严重破面/非流形、大面积穿模悬空、结构崩坏、比例失真或关键部件缺失</td>
+          <td>Albedo 严重烤死死阴影/死高光、贴图错位模糊、通道缺失或风格剧烈漂移</td>
+          <td>出现背面多头错乱（Janus）、明显语义违背提示词，完全不可用于工程落地</td>
+          <td><strong>一票否决拦截</strong>；归类写入 Failure Modes 清单并反哺数据/算法策略</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 2: KLING 5 EVALUATION PILLARS -->
+<section class="wrap eval-section" id="kling-eval" aria-labelledby="kling-title">
+  <p class="eyebrow">Production Evaluation Experience / 北京快手 · 可灵 AI 部（年度绩效 A）</p>
+  <h2 id="kling-title">可灵 AI 部 · 5 大多模态与 3D 评测实绩</h2>
+  <p class="eval-lead">
+    担任 <strong>UE 数据动作组组长</strong>期间，深度参与可灵核心生成能力的评测标准制定、人工审核口径校准与大规模数据质检闭环，横跨 <strong>Omni 灵活组合、3D 白模、Agentic 游戏资产、UE 双态轨迹图与物品编辑、以及 10 万+ 3D 场景双层审图门禁</strong>。
+  </p>
+
+  <div class="kling-grid">
+    <article class="kling-card">
+      <span class="kling-tag">01 · OMNI FLEXIBLE COMPOSITION QA</span>
+      <h3>Omni 灵活组合（图 / 视频）一致性评测</h3>
+      <p>面向源视频角色/场景拆解（AI 生图及剧照匹配）到<strong>同运镜角色替换、场景替换</strong>的双形态产出，建立<strong>主体 ID 保持、场景融合合理性、运镜复现度与光影透视一致</strong>四维评测 Rubric；开展逐批人工质检与争议复核，系统归因人物漂移、融合违和与运镜脱节等失效模式反哺算法。</p>
+      <div class="kling-pills"><span>图片 + 视频双形态</span><span>主体 ID 一致性</span><span>角色/场景替换验收</span><span>争议样本复核</span></div>
+    </article>
+
+    <article class="kling-card">
+      <span class="kling-tag">02 · 3D WHITE-BOX STANDARD &amp; CALIBRATION</span>
+      <h3>3D 白模验收标准制定、逐帧对齐与多精度审核</h3>
+      <p>面向视频转白模链路，参与搭建<strong>白模标注工作台</strong>并参与制定<strong>逐帧对齐验收规范</strong>，通过试评校准、抽检与打回复核有效收敛标注团队口径偏差；同步负责 UE 端白模渲染视频及<strong>高 / 中 / 低三档面数白模</strong>几何审核，把控不同精度下的拓扑布线与结构完整度。</p>
+      <div class="kling-pills"><span>白模标注工作台</span><span>逐帧姿态对齐</span><span>高/中/低三档面数</span><span>标注口径校准</span></div>
+    </article>
+
+    <article class="kling-card">
+      <span class="kling-tag">03 · AGENTIC 3D ASSET AUDIT</span>
+      <h3>可灵 Agentic 游戏级 3D 资产入库质量审核</h3>
+      <p>面向 Agentic 项目所需的 3A 级游戏工程数据供给，按游戏生产落地标准建立<strong>入库资产核查清单</strong>，对提取的角色模型、场景资产、骨架及多通道贴图执行<strong>结构完整性、UV 映射、贴图通道对应与材质还原度</strong>审核，拦截破面、缺贴图与绑定异常脏资产，提升底库可用率。</p>
+      <div class="kling-pills"><span>3A 级资产核查清单</span><span>UV / 贴图通道对应</span><span>拓扑与绑定质检</span><span>底库纯净度保障</span></div>
+    </article>
+
+    <article class="kling-card">
+      <span class="kling-tag">04 · CONTROLLABLE MOTION &amp; EDITING GROUND-TRUTH</span>
+      <h3>UE 双态轨迹图 &amp; Source/Target 物品编辑对齐评测</h3>
+      <p><strong>轨迹图真值校验（数十万组）</strong>：核验角色运动视频与「不被遮挡 / 含真实遮挡」双版本轨迹图的时空对齐精度；<strong>物品编辑审核（十万级）</strong>：核验 Source（发光服饰、发光/透明非常规材质）→ Target（正常材质替换、打斗→跳舞动作切换、换装及厘米级位移）与 <strong>JSON 变更元数据</strong>的严格对应，排查图文不符与非目标区误改。</p>
+      <div class="kling-pills"><span>双态遮挡轨迹图</span><span>Source / Target 核验</span><span>JSON 细粒度对齐</span><span>提示词精准识别</span></div>
+    </article>
+
+    <article class="kling-card wide">
+      <span class="kling-tag">05 · BENCHMARK &amp; AUTOMATED QA GATE</span>
+      <h3>10 万+ 3D 场景双层美学评测闭环 · 1,000+ 团队精修口径校准 · 10,000+ 自动质检</h3>
+      <p>主导搭建 Blender 自动化质检与验收链路，交付 <strong>10 万+ 条</strong>重运镜数据与 <strong>11 组 × 4 套运镜评测基准矩阵</strong>（单场景主视角 + 16 机位特写），落地<strong>「规则硬体检 → VLM-as-a-Judge 六维审图 → 临界复核」</strong>闭环；同时带队把控 <strong>1,000+ 条 60s+</strong> 精修动画抽检校准，自研 <strong>AnimX 动画工具箱</strong>批量筛查修复 <strong>10,000+ 条</strong>穿模与滑步缺陷，并协助落地 UE 百万级渲染与 Deadline 帧完整性校验闭环。</p>
+      <div class="kling-pills"><span>10 万+ 场景验证</span><span>11 × 4 基准矩阵</span><span>VLM-as-a-Judge 门禁</span><span>1,000+ 人工口径校准</span><span>AnimX 10,000+ 自动质检</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- SECTION 3: 4 GOLDEN SET BEFORE/AFTER DIAGNOSTIC CARDS -->
+<section class="wrap works" aria-label="Golden Set 审图对照与开源质检插件">
+  <article id="blender-scenes" aria-labelledby="scene-title">
+    <div class="bc-subblock" id="aesthetic-qa" style="margin-top:0">
+      <p class="eyebrow">Golden Set &amp; Bad Case Attribution / 真实审图对照库</p>
+      <h2 id="scene-title" style="font-size:clamp(28px,3.6vw,54px)">4 组跨品类审图打回初稿 vs 过审终版</h2>
+      <p style="margin-bottom:24px">以下 4 组真实跨品类对照来自个人开源的 <strong>BlenderCreator-Pipeline</strong> 独立视觉审图闭环（<strong>VLM-as-a-Judge 六维 Rubric + 硬伤一票否决 + 8.1–8.6 临界复核 + 连退 3 次转人工</strong>），完整展示如何将主观视觉问题拆解为可执行的缺陷归因与复测闭环（点击任意图片全屏放大）。</p>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <div class="qa-pair">
+            <a class="image-link qa-shot" href="media/blendercreator/qa/cosmetics-before-splash.jpg">
+              <span class="qa-badge qa-fail">✗ 初审打回</span>
+              <img src="media/blendercreator/qa/cosmetics-before-splash.jpg" alt="美妆初稿（打回）：前景水波横切遮挡主瓶品牌字、背景过曝扁平" loading="lazy">
+            </a>
+            <a class="image-link qa-shot" href="media/blendercreator/03_showcase_luxury_cosmetics.jpg">
+              <span class="qa-badge qa-pass">✓ 复测过审</span>
+              <img src="media/blendercreator/03_showcase_luxury_cosmetics.jpg" alt="美妆终版（过审）：地中海赤陶拱门纵深、哑光洞石零杂光台面" loading="lazy">
+            </a>
+          </div>
+          <div class="qa-meta">
+            <h4>Case 01 · 高端美妆：前景遮挡 &amp; 画面过曝（Hard Fail）</h4>
+            <div class="qa-score-strip"><span class="qa-score-fail">初审判定：C 级拦截（主体遮挡触发一票否决）</span><span class="qa-score-pass">复测判定：S 级过审</span></div>
+            <div class="qa-tags"><span>归因：前景遮挡</span><span>高光过曝</span><span>景深缺失</span></div>
+            <p class="qa-row qa-row-fail"><span>评测诊断</span>前景水波横切遮挡主瓶核心视觉区、白底高光过曝丢失立体层次，水滴杂乱破坏商业质感。</p>
+            <p class="qa-row qa-row-pass"><span>整改与复测</span>移除遮挡水波、重构地中海赤陶拱门纵深与哑光洞石零反光台面，建立翡翠罐 → 精华瓶 → 美容勺三角构图，复测全维达标。</p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-pair">
+            <a class="image-link qa-shot" href="media/blendercreator/qa/cosmetics-before-floating.jpg">
+              <span class="qa-badge qa-fail">✗ 初审打回</span>
+              <img src="media/blendercreator/qa/cosmetics-before-floating.jpg" alt="香氛初稿（打回）：瓶盖与瓶身悬空失重、纯黑背景死黑" loading="lazy">
+            </a>
+            <a class="image-link qa-shot" href="media/blendercreator/06_noir.jpg">
+              <span class="qa-badge qa-pass">✓ 复测过审</span>
+              <img src="media/blendercreator/06_noir.jpg" alt="黑金云石香氛终版（过审）：严格物理落地与冷暖雕塑轮廓光" loading="lazy">
+            </a>
+          </div>
+          <div class="qa-meta">
+            <h4>Case 02 · 暗调香氛：物理悬空 &amp; 轮廓欠曝（Hard Fail）</h4>
+            <div class="qa-score-strip"><span class="qa-score-fail">初审判定：C 级拦截（物理悬空触发一票否决）</span><span class="qa-score-pass">复测判定：S 级过审</span></div>
+            <div class="qa-tags"><span>归因：物理悬空</span><span>轮廓欠曝</span><span>重力失真</span></div>
+            <p class="qa-row qa-row-fail"><span>评测诊断</span>瓶身与瓶盖悬空无物理支撑依据、液柱衔接穿插突兀、背景纯黑死黑导致物体边缘糊死。</p>
+            <p class="qa-row qa-row-pass"><span>整改与复测</span>强制全资产物理接触接地（零浮空），搭建黑曜石/雪花石膏展台并以冷暖雕塑轮廓光分离瓶身切面，复测通过。</p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-pair">
+            <a class="image-link qa-shot" href="media/blendercreator/qa/hypercar-before-glare.jpg">
+              <span class="qa-badge qa-fail">✗ 初审打回</span>
+              <img src="media/blendercreator/qa/hypercar-before-glare.jpg" alt="超跑初稿（打回）：车漆杂乱斑马纹反光、后轮悬空离地" loading="lazy">
+            </a>
+            <a class="image-link qa-shot" href="media/blendercreator/04_showcase_hypercar_showroom.jpg">
+              <span class="qa-badge qa-pass">✓ 复测过审</span>
+              <img src="media/blendercreator/04_showcase_hypercar_showroom.jpg" alt="法拉利 296 GTB 终版（过审）：四轮接地与博物馆冷暖柔光天幕" loading="lazy">
+            </a>
+          </div>
+          <div class="qa-meta">
+            <h4>Case 03 · 汽车展厅：后轮悬空 &amp; 漆面斑马纹反光</h4>
+            <div class="qa-score-strip"><span class="qa-score-fail">初审判定：C 级拦截（接地硬伤 + 材质反射异常）</span><span class="qa-score-pass">复测判定：S 级过审</span></div>
+            <div class="qa-tags"><span>归因：接地失真</span><span>异常反光</span><span>材质杂光</span></div>
+            <p class="qa-row qa-row-fail"><span>评测诊断</span>顶面细密灯管在金属红漆拉出杂乱斑马纹反光、后轮明显悬空离地、背景单调空洞。</p>
+            <p class="qa-row qa-row-pass"><span>整改与复测</span>校准四轮物理接地（-0.001m 零浮空），重构双层博物馆展厅与冷暖柔光天幕，金属漆与碳纤维反射顺滑自然。</p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-pair">
+            <a class="image-link qa-shot" href="media/blendercreator/qa/tailor-before-glare.jpg">
+              <span class="qa-badge qa-fail">✗ 初审打回</span>
+              <img src="media/blendercreator/qa/tailor-before-glare.jpg" alt="古董工坊初稿（打回）：硬光冲白台面过曝、铸铁肌理糊死" loading="lazy">
+            </a>
+            <a class="image-link qa-shot" href="media/blendercreator/05_tailor.jpg">
+              <span class="qa-badge qa-pass">✓ 复测过审</span>
+              <img src="media/blendercreator/05_tailor.jpg" alt="古董工坊终版（过审）：侧窗柔光与煤油灯暖调平衡" loading="lazy">
+            </a>
+          </div>
+          <div class="qa-meta">
+            <h4>Case 04 · 精密机械：台面过曝 &amp; 材质肌理丢失</h4>
+            <div class="qa-score-strip"><span class="qa-score-fail">初审判定：B 级临界打回（曝光与质感不达标）</span><span class="qa-score-pass">复测判定：S 级过审</span></div>
+            <div class="qa-tags"><span>归因：布光过曝</span><span>肌理丢失</span><span>氛围失衡</span></div>
+            <p class="qa-row qa-row-fail"><span>评测诊断</span>顶侧硬光冲白实木台面产生大面积眩光、铸铁剥漆材质细节被吞噬、画面偏平缺乏叙事感。</p>
+            <p class="qa-row qa-row-pass"><span>整改与复测</span>经 4 版布光对照锁定侧窗柔光 + 煤油灯暖调补光，压制眩光并完整还原铸铁与旧木 PBR 肌理。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOMATED QA PLUGIN & 6 FLAGSHIP SCENES -->
+    <div class="bc-subblock">
+      <div class="bc-subhead">
+        <h3>开源自动化质检插件（BlenderCreator-Pipeline v0.1.0 · MIT）</h3>
+        <span>将人工验收规则代码化：一键穿模体检 → 四机位防遮挡运镜 → Cycles 批量多视角出图</span>
+      </div>
+      <div class="bc-actions" style="margin-bottom:18px">
+        <a class="bc-btn bc-btn-primary" href="https://github.com/doudou0907/BlenderCreator-Pipeline" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
+        <a class="bc-btn" href="https://github.com/doudou0907/BlenderCreator-Pipeline/releases/tag/v0.1.0" target="_blank" rel="noopener">Blender 5.3 插件 ZIP ↗</a>
+        <a class="bc-btn" href="https://github.com/doudou0907/BlenderCreator-Pipeline/blob/main/docs/cameras.md" target="_blank" rel="noopener">96 帧全机位对比文档 ↗</a>
+      </div>
+      <div class="bc-hero-pair">
+        <figure class="bc-card">
+          <a class="image-link" href="media/blendercreator/blender_addon_panel.jpg">
+            <img src="media/blendercreator/blender_addon_panel.jpg" alt="Blender 5.3.1 原生侧栏 N-Panel 插件界面" loading="lazy">
+          </a>
+          <figcaption><strong>Blender 5.3.1 原生侧栏质检与生产界面</strong><span>一键穿模体检 · 四机位规划 · 批量出图</span></figcaption>
+        </figure>
+        <figure class="bc-card">
+          <a class="image-link" href="media/blendercreator/demo_multicam.gif">
+            <img src="media/blendercreator/demo_multicam.gif" alt="Cycles 四机位 45 秒一镜到底多视角验证" loading="lazy">
+          </a>
+          <figcaption><strong>Cycles 四机位 45s 多视角连续性验证</strong><span>全量通过防穿帮 / 防遮挡校验</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="bc-subblock" id="flagship-scenes">
+      <div class="bc-subhead">
+        <h3>六大跨品类商业标杆验证场景（精密机械 / 高端美妆 / 汽车赛事）</h3>
+        <span>全量通过自动穿模体检 · EEVEE 1080 帧复开校验 · 96 帧 Cycles 四机位样张</span>
+      </div>
+      <div class="scene-gallery">
+        <figure class="scene-card">
+          <a class="image-link" href="media/blendercreator/02_showcase_horology_workbench.jpg">
+            <img src="media/blendercreator/02_showcase_horology_workbench.jpg" alt="精密机械 01 · 陀飞轮怀表与制表台" loading="lazy">
+          </a>
+          <figcaption><span class="scene-tag">精密机械</span><strong>陀飞轮怀表 · 制表工坊</strong></figcaption>
+        </figure>
+        <figure class="scene-card">
+          <a class="image-link" href="media/blendercreator/05_tailor.jpg">
+            <img src="media/blendercreator/05_tailor.jpg" alt="精密机械 02 · 古董裁缝工坊" loading="lazy">
+          </a>
+          <figcaption><span class="scene-tag">精密机械</span><strong>古董裁缝工坊</strong></figcaption>
+        </figure>
+        <figure class="scene-card">
+          <a class="image-link" href="media/blendercreator/03_showcase_luxury_cosmetics.jpg">
+            <img src="media/blendercreator/03_showcase_luxury_cosmetics.jpg" alt="高端美妆 01 · 地中海赤陶精华瓶" loading="lazy">
+          </a>
+          <figcaption><span class="scene-tag">高端美妆</span><strong>地中海赤陶 · 水晶精华瓶</strong></figcaption>
+        </figure>
+        <figure class="scene-card">
+          <a class="image-link" href="media/blendercreator/06_noir.jpg">
+            <img src="media/blendercreator/06_noir.jpg" alt="高端美妆 02 · 黑金云石香氛" loading="lazy">
+          </a>
+          <figcaption><span class="scene-tag">高端美妆</span><strong>Noir Ambre · 黑金云石香氛</strong></figcaption>
+        </figure>
+        <figure class="scene-card">
+          <a class="image-link" href="media/blendercreator/04_showcase_hypercar_showroom.jpg">
+            <img src="media/blendercreator/04_showcase_hypercar_showroom.jpg" alt="汽车赛事 01 · 法拉利 296 GTB 展厅" loading="lazy">
+          </a>
+          <figcaption><span class="scene-tag">汽车赛事</span><strong>法拉利 296 GTB · 博物馆展厅</strong></figcaption>
+        </figure>
+        <figure class="scene-card">
+          <a class="image-link" href="media/blendercreator/07_gt3.jpg">
+            <img src="media/blendercreator/07_gt3.jpg" alt="汽车赛事 02 · 奔驰 AMG GT3 Evo 雨夜 P 房" loading="lazy">
+          </a>
+          <figcaption><span class="scene-tag">汽车赛事</span><strong>奔驰 AMG GT3 Evo · 雨夜 P 房</strong></figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- 11x4 BENCHMARK MATRIX -->
+  <article id="blender" class="feature">
+    <div class="shot-copy">
+      <p class="eyebrow">Benchmark Matrix / 11 组 × 4 套运镜评测基准</p>
+      <h2>同一场景，四套运镜基准对照</h2>
+      <p class="hint">为 10 万+ 级重运镜数据生产建立的 11 组跨品类评测矩阵，用于在批量渲染前验证多视角、多关键帧下的主体稳定性与光影连贯性。</p>
+      <dl class="shot-specs">
+        <div><dt>横向 4 列</dt><dd>Camera 01–04 四套不同运镜轨迹的景别、构图与主体占比对照。</dd></div>
+        <div><dt>纵向 3 帧</dt><dd>同一镜头的首帧（F1）、中帧（F240）、尾帧（F480），检视全程焦点与光照一致性。</dd></div>
+        <div><dt>覆盖品类</dt><dd>涵盖香水、精华、面霜、彩妆、饮品等 20+ 款高反光/透明复杂材质静物形态。</dd></div>
+      </dl>
+      <p class="shot-picker-label">点击切换 11 组评测基准样例（右侧大图可放大）：</p>
+      <div class="shot-list">
+        <a href="media/reframe/01-02.webp" target="_blank" title="苔藓香水 · 冰块精华" aria-current="true">01-02</a>
+        <a href="media/reframe/03-04.webp" target="_blank" title="白色包装 · 金色精华">03-04</a>
+        <a href="media/reframe/05-06.webp" target="_blank" title="植物精华 · 威士忌">05-06</a>
+        <a href="media/reframe/07-08.webp" target="_blank" title="滴管精华 · 樱桃彩妆">07-08</a>
+        <a href="media/reframe/09-10.webp" target="_blank" title="金环面霜 · 青柠饮品">09-10</a>
+        <a href="media/reframe/11-12.webp" target="_blank" title="云端气垫 · 水面护肤">11-12</a>
+        <a href="media/reframe/13-14.webp" target="_blank" title="暖光乳液 · 螺旋展台">13-14</a>
+        <a href="media/reframe/15-16.webp" target="_blank" title="黑金口红 · 滴管精华">15-16</a>
+        <a href="media/reframe/17-18.webp" target="_blank" title="红黑香水 · 红色口红">17-18</a>
+        <a href="media/reframe/19-20.webp" target="_blank" title="织物展台 · 绿色气泡">19-20</a>
+        <a href="media/reframe/rose.webp" target="_blank" title="花园回归 · 三色棱镜">Rose Hour</a>
+      </div>
+      <div class="shot-active-card">
+        <span class="shot-active-tag">当前基准对照</span>
+        <strong class="shot-active-name">苔藓香水 · 冰块精华</strong>
+        <p class="shot-note">工程 01–02 ｜ 4 套运镜方案 × 关键帧 F1 / F240 / F480</p>
+      </div>
+    </div>
+    <figure>
+      <a class="shot-full" href="media/reframe/01-02.webp" target="_blank"><img loading="lazy" src="media/reframe/01-02.webp" alt="苔藓香水 · 冰块精华运镜对比"></a>
+      <figcaption><strong aria-live="polite">苔藓香水 · 冰块精华</strong><a href="media/reframe/01-02.webp" target="_blank">查看原图 ↗</a></figcaption>
+    </figure>
+  </article>
+  <style>
+  #blender{border-top:1px solid var(--line);min-width:0}
+  #blender .shot-specs{margin:20px 0 18px;border-bottom:1px solid var(--line)}
+  #blender .shot-specs div{display:grid;grid-template-columns:6.8em 1fr;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:13.8px;line-height:1.58}
+  #blender .shot-specs dt{color:var(--red);font-weight:700}
+  #blender .shot-specs dd{color:#c7cacd}
+  #blender .shot-picker-label{font:600 12.5px/1.4 monospace;color:#9ea3a8;margin:16px 0 8px}
+  #blender .shot-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  #blender .shot-list a{font:600 13.5px/36px Arial;padding:0 11px;border:1px solid var(--line);border-radius:6px;background:#131619}
+  #blender .shot-list a[aria-current]{background:var(--red);color:#110d0a;border-color:var(--red)}
+  #blender .shot-active-card{background:#131619;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;padding:11px 14px;display:flex;flex-direction:column;gap:4px}
+  #blender .shot-active-tag{font:600 11px/1 monospace;color:var(--red);letter-spacing:.08em}
+  #blender .shot-active-name{color:var(--ink);font-size:15px;line-height:1.35}
+  #blender figcaption{display:flex;justify-content:space-between;gap:5px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+  #blender figcaption a{color:var(--red)}
+  #blender .shot-note{font-size:13px;color:#aeb3b8;margin:0}
+  #blender img{aspect-ratio:2010/2048;object-fit:contain;background:#151517;cursor:zoom-in}
+  @media(max-width:640px){#blender .shot-specs div{grid-template-columns:1fr;gap:3px}}
+  </style>
+  <script>
+  {
+    const shots=[{"file":"media/reframe/01-02.webp","name":"苔藓香水 · 冰块精华","label":"工程 01–02"},{"file":"media/reframe/03-04.webp","name":"白色包装 · 金色精华","label":"工程 03–04"},{"file":"media/reframe/05-06.webp","name":"植物精华 · 威士忌","label":"工程 05–06"},{"file":"media/reframe/07-08.webp","name":"滴管精华 · 樱桃彩妆","label":"工程 07–08"},{"file":"media/reframe/09-10.webp","name":"金环面霜 · 青柠饮品","label":"工程 09–10"},{"file":"media/reframe/11-12.webp","name":"云端气垫 · 水面护肤","label":"工程 11–12"},{"file":"media/reframe/13-14.webp","name":"暖光乳液 · 螺旋展台","label":"工程 13–14"},{"file":"media/reframe/15-16.webp","name":"黑金口红 · 滴管精华","label":"工程 15–16"},{"file":"media/reframe/17-18.webp","name":"红黑香水 · 红色口红","label":"工程 17–18"},{"file":"media/reframe/19-20.webp","name":"织物展台 · 绿色气泡","label":"工程 19–20"},{"file":"media/reframe/rose.webp","name":"花园回归 · 三色棱镜","label":"Rose Hour 07–08"}],root=document.querySelector('#blender'),links=root.querySelectorAll('.shot-list a');
+    links.forEach((link,i)=>link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      links.forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','true');
+      const s=shots[i],img=root.querySelector('img');
+      img.src=s.file;img.alt=s.name+'运镜对比';
+      root.querySelectorAll('figure a').forEach(a=>a.href=s.file);
+      root.querySelector('figcaption strong').textContent=s.name;
+      const activeName=root.querySelector('.shot-active-name');
+      if(activeName)activeName.textContent=s.name;
+      root.querySelector('.shot-note').textContent=i===10?'花园回归 F505 / 539 / 574 ｜ 三色棱镜 F575 / 647 / 720 · 第二列为 Rev2 母版':s.label+' ｜ 4 套运镜方案 × 关键帧 F1 / F240 / F480';
+    });
+  }
+  </script>
+</section>
+
+<!-- SECTION 4: MOTION QA & CALIBRATION -->
+<section class="wrap works" aria-label="动捕质量评测与自动修复">
+  <article id="motion" class="motion-section" aria-labelledby="motion-title">
+    <p class="eyebrow">Motion QA &amp; Auto-Fix / AnimX 动画工具箱</p>
+    <h2 id="motion-title">3D 动作数据评测分级与万级自动穿模修复</h2>
+    <p class="motion-lead">基于 UE5 视频动捕链路自研 <strong>AnimX 动画工具箱</strong>，累计自动筛查并修复 <strong>10,000+ 条</strong>动作数据中的手部扭曲、躯干穿模与滑步缺陷，建立自动化分级标准（极端 Bad Case 转人工精修）；带队完成 <strong>1,000+ 条 60s+</strong> 高精度精修动画抽检、争议复核与质量口径对齐。</p>
+    <div class="motion-videos">
+      <figure>
+        <video controls playsinline preload="none" poster="media/motion-compare.webp" src="media/motion-compare.mp4?v=2" aria-label="四屏帧级同步对比：实拍、运镜克隆、UE直出与插件修复"></video>
+        <figcaption><strong>四屏帧级同步评测对照 · 实拍 × 运镜克隆 × UE 直出 × 插件精修</strong><span>00:42 · 1080P</span></figcaption>
+        <p class="motion-note">同源四屏逐帧对轨验收：直观对比原始动捕直出与 AnimX 自动修复后的躯干零穿模与脚踝贴地稳定性。</p>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="media/motion-tool.webp?v=3" src="media/motion-tool.mp4?v=3" aria-label="AnimX 动画工具箱 UE 动捕一键修复演示"></video>
+        <figcaption><strong>AnimX 动画工具箱 1.3 · 自动化质检与批量修复实机演示</strong><span>00:50 · 1080P</span></figcaption>
+        <p class="motion-note">引擎内自动读取胶囊体碰撞与骨骼轨迹，实现穿模排查、脚步贴地修正与分级转人工闭环。</p>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<!-- SECTION 5: INDUSTRIAL AI 3D BOUNDARY EVALUATION & CROSS-ENGINE AUDIT -->
+<section class="wrap eval-section" id="industrial-qa" aria-labelledby="ind-title">
+  <p class="eyebrow">Real-World AI 3D Boundary &amp; Cross-Engine Audit / 工业落地实测</p>
+  <h2 id="ind-title">AI 3D 商业可用性实测（Tripo）与跨引擎资产核验</h2>
+  <p class="eval-lead">
+    除了模型侧评测，我也在真实商业交付中直接检验 <strong>AI 3D 生成资产（Tripo）</strong> 与 <strong>3A 级跨引擎资产（ChatuTool）</strong> 的工程落地边界——精准定位 AI 模型在精密硬表面结构、拓扑与贴图通道上的短板，并用工业标准建模与自动化脚本补齐验收闭环。
+  </p>
+
+  <div class="inmo-eval-grid">
+    <div class="inmo-shots">
+      <figure>
+        <a class="image-link" href="media/inmo-yf77-model.webp"><img src="media/inmo-yf77-model.webp" alt="YF-77 发动机高精度重建：补齐 AI 3D 硬表面结构短板" loading="lazy"></a>
+        <figcaption><strong>YF-77 发动机高精度建模补全</strong> · 解决 AI 硬表面结构缺失</figcaption>
+      </figure>
+      <figure>
+        <a class="image-link" href="media/inmo-hero-launch.webp"><img src="media/inmo-hero-launch.webp" alt="长征五号 AR 火箭发射三轮连播稳定性验收" loading="lazy"></a>
+        <figcaption><strong>长征五号 AR 商业落地</strong> · 三轮连播稳定性验收</figcaption>
+      </figure>
+      <figure>
+        <a class="image-link" href="media/inmo-arpop-public-1.webp"><img src="media/inmo-arpop-public-1.webp" alt="ARPop 消消乐 62 项自动化测试通过" loading="lazy"></a>
+        <figcaption><strong>ARPop 商业 QA 体系</strong> · 62 项自动化测试全过</figcaption>
+      </figure>
+      <figure>
+        <a class="image-link" href="media/black-myth/still-22.webp"><img src="media/black-myth/still-22.webp" alt="ChatuTool 53 组跨引擎资产与毛发材质一致核验" loading="lazy"></a>
+        <figcaption><strong>ChatuTool 跨引擎核验</strong> · 53 组资产与光照基准对照</figcaption>
+      </figure>
+    </div>
+
+    <div class="inmo-diag">
+      <h3>真实工业场景 AI 3D 评测结论与落地动作</h3>
+      <dl>
+        <dt>① 精密硬表面可用性边界（影目 INMO · 长征五号）</dt>
+        <dd>实测 <strong>Tripo</strong> 生成模型在常规大轮廓道具上效率极高，但在<strong>精密工业结构（管路、喷口对称度、硬表面倒角与可拆解部件拓扑）</strong>上易出现结构粘连与细节失真；通过 <strong>Blender MCP 迭代 + 独立精建 YF-77 发动机</strong>补齐短板，最终在 Unity AR 端通过连续三轮连播验收。<a href="inmo.html" style="color:var(--red)">查看完整拆解 ↗</a></dd>
+        <dt>② 跨引擎资产完整性与 PBR 通道核验（ChatuTool）</dt>
+        <dd>针对复杂 3A 级资产跨引擎迁移易出现的<strong>引用缺失、UV/贴图通道错配、毛发与光照偏差</strong>，开发 C# + Python + Three.js + Blender + UE 4 步自动化工具链，完成 <strong>53 组</strong>角色与关卡高精度复现，结合清单核对与同机位光照基准完成双验收。<a href="black-myth.html" style="color:var(--red)">查看 53 组对照 ↗</a></dd>
+        <dt>③ 游戏化实时落地与跨端渲染 QA（ARPop &amp; 万物皆可连接）</dt>
+        <dd>在 A311 AR 眼镜端独立建立覆盖交互、边界与性能的 <strong>62 项自动化 QA 矩阵</strong>；并在个人 3D 物理小游戏《万物皆可连接》中对比 4 套 AI 美术方案，以“轮廓清晰度与命中可读性”为判据落地 Three.js 实时 3D 场景。<a href="index.html#link-game" style="color:var(--red)">观看游戏演示 ↗</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: PROFILE & DOWNLOADS -->
+<section class="wrap resume-section" id="about" aria-labelledby="about-title">
+  <div class="resume-head">
+    <div class="resume-bio">
+      <p class="eyebrow">Profile &amp; Downloads / 候选人信息与文件下载</p>
+      <h2 id="about-title">虞家铭</h2>
+      <p class="resume-role">AI 3D 模型评测专家 / 技术美术（TA） · 现居北京市海淀区</p>
+      <p class="resume-summary">数字媒体艺术本科（浙江农林大学 2022.09–2026.06），快手可灵 AI 部 UE 数据动作组组长（外包 · 年度绩效 A）。兼具一线 3D 工业制作审美、多模态/3D 评测体系建设经验（Omni、3D 白模标准、Agentic 资产核查、UE 轨迹图与 Source/Target 物品编辑）与跨引擎自动质检插件开发能力，能够高效协同算法、数据与产品团队拉升 AI 3D 生成上限。</p>
+    </div>
+    <aside class="resume-contact" aria-label="联系方式与文件下载">
+      <dl>
+        <div><dt>电话</dt><dd><a href="tel:18868737849">18868737849</a></dd></div>
+        <div><dt>微信</dt><dd>Ymcming</dd></div>
+        <div><dt>邮箱</dt><dd><a href="mailto:3063981417@qq.com">3063981417@qq.com</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/doudou0907/BlenderCreator-Pipeline" target="_blank" rel="noopener">BlenderCreator-Pipeline ↗</a></dd></div>
+        <div><dt>主站</dt><dd><a href="index.html">完整作品集主站 ↗</a></dd></div>
+      </dl>
+      <div class="pdf-actions">
+        <a class="resume-pdf-btn" href="media/resume-eval-qa.pdf" target="_blank" rel="noopener">下载 3 页「AI 3D 评测 / TA」简历 PDF ↗</a>
+        <a class="resume-pdf-btn secondary" href="media/portfolio-eval-qa.pdf" target="_blank" rel="noopener">下载「AI 3D 评测」离线作品集 PDF ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap bar">
+    <span>虞家铭 · AI 3D 模型评测专家 / 技术美术作品集 ｜ 电话 18868737849 ｜ 微信 Ymcming ｜ 3063981417@qq.com</span>
+    <a href="#top">回到顶部</a>
+  </div>
+</footer>
+
+<dialog class="image-viewer" aria-labelledby="image-caption">
+  <form method="dialog"><button class="viewer-close" autofocus>关闭大图</button></form>
+  <figure><img alt=""><figcaption id="image-caption"></figcaption></figure>
+</dialog>
+</body>
+</html>
